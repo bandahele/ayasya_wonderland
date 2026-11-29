@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
-    <title>✨ Ayya's Learning Wonderland - Versi 8 ✨</title>
+    <title>✨ Ayya's Learning Wonderland - Versi 8.1 ✨</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,7 +12,6 @@
 
     <style>
         :root {
-            /* Ayasya Wonderland Color Palette */
             --pink: #ffb3d9;
             --pink-dark: #f58ab3;
             --pink-soft: #fff0f6;
@@ -69,7 +68,6 @@
             position: relative;
         }
 
-        /* Delicate background decoration */
         body::before {
             content: '';
             position: fixed;
@@ -485,7 +483,7 @@
             font-weight: 800;
         }
 
-        /* ===== TOMBOL BUKA PAPAN CORETAN (MENCOLOK & MENARIK) ===== */
+        /* ===== TOMBOL BUKA PAPAN CORETAN ===== */
         .whiteboard-btn {
             display: inline-flex;
             align-items: center;
@@ -631,11 +629,32 @@
             border-left: 5px solid var(--primary);
         }
 
+        .read-lock-banner {
+            background: linear-gradient(135deg, #fff8e6, #ffefd6);
+            border: 1.5px solid #ffd591;
+            color: #9c5700;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
         .options-list {
             display: flex;
             flex-direction: column;
             gap: 11px;
             margin-bottom: 18px;
+            transition: opacity 0.25s ease;
+        }
+
+        .options-list.locked {
+            opacity: 0.55;
+            pointer-events: none;
         }
 
         .option-item {
@@ -693,14 +712,28 @@
             color: var(--text-main);
         }
 
+        .unanswered-warning-banner {
+            background: #fff5f5;
+            border: 1.5px dashed #feb2b2;
+            color: #c53030;
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+            text-align: center;
+            display: none;
+        }
+
         .nav-actions {
             display: flex;
             gap: 12px;
             margin-top: auto;
             padding-top: 10px;
+            flex-wrap: wrap;
         }
 
-        .nav-actions .btn { flex: 1; }
+        .nav-actions .btn { flex: 1; min-width: 120px; }
 
         /* PALETTE GRID */
         .palette-grid {
@@ -746,7 +779,7 @@
             color: #0d684f;
         }
 
-        /* ===== DIRECT DRAW CANVAS OVERLAY (CORET SOAL) ===== */
+        /* ===== DIRECT DRAW CANVAS OVERLAY ===== */
         .quiz-card-relative {
             position: relative;
         }
@@ -993,7 +1026,6 @@
 
         @keyframes spin { to { transform: rotate(360deg); } }
 
-
         /* ============================================================ */
         /* ===== DIGITAL WHITEBOARD PROFESIONAL (MODAL MODERN) ===== */
         /* ============================================================ */
@@ -1034,7 +1066,6 @@
             position: relative;
         }
 
-        /* ===== WHITEBOARD HEADER & TOOLBAR ===== */
         .whiteboard-header {
             background: linear-gradient(135deg, #f9f5ff 0%, #fff2f8 50%, #f0fdf8 100%);
             border-bottom: 2px solid rgba(210, 190, 240, 0.6);
@@ -1045,7 +1076,6 @@
             flex-shrink: 0;
         }
 
-        /* Top Bar: Brand, Pages, Actions */
         .whiteboard-top-bar {
             display: flex;
             justify-content: space-between;
@@ -1171,7 +1201,6 @@
             transform: translateY(-1px);
         }
 
-        /* Middle Bar: Primary Tool Switcher */
         .whiteboard-tools-bar {
             display: flex;
             align-items: center;
@@ -1213,14 +1242,6 @@
             box-shadow: 0 4px 12px rgba(157, 101, 245, 0.35);
         }
 
-        .wb-tool-icon {
-            font-size: 16px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Bottom Bar: Contextual Sub-panel */
         .whiteboard-sub-bar {
             padding: 7px 14px;
             background: rgba(255, 255, 255, 0.88);
@@ -1263,7 +1284,6 @@
             white-space: nowrap;
         }
 
-        /* Color Dots */
         .wb-palette-dots {
             display: inline-flex;
             align-items: center;
@@ -1317,7 +1337,6 @@
             cursor: pointer;
         }
 
-        /* Size Selector Buttons */
         .wb-size-chip {
             padding: 4px 10px;
             border-radius: 12px;
@@ -1352,7 +1371,6 @@
             display: inline-block;
         }
 
-        /* Shape Buttons */
         .wb-shape-btn {
             padding: 4px 10px;
             border-radius: 12px;
@@ -1373,7 +1391,6 @@
             border-color: var(--purple-dark);
         }
 
-        /* Mode Pill (Outline vs Filled) */
         .wb-pill-toggle {
             display: inline-flex;
             background: #ffffff;
@@ -1399,7 +1416,6 @@
             color: #fff;
         }
 
-        /* Zoom Badge & Buttons */
         .wb-zoom-group {
             display: inline-flex;
             align-items: center;
@@ -1435,7 +1451,6 @@
             color: var(--purple-deep);
         }
 
-        /* ===== WHITEBOARD CANVAS BODY ===== */
         .whiteboard-body {
             flex: 1;
             position: relative;
@@ -1444,7 +1459,6 @@
             touch-action: none;
         }
 
-        /* Kertas putih dengan pola titik dan batas yang ikut bergerak saat zoom */
         .wb-viewport-stage {
             position: absolute;
             top: 0;
@@ -1479,7 +1493,6 @@
             z-index: 10;
         }
 
-        /* ===== STICKER & TEXT OBJECTS ===== */
         .wb-obj-item {
             position: absolute;
             pointer-events: auto;
@@ -1515,7 +1528,6 @@
             filter: drop-shadow(0 3px 6px rgba(0,0,0,0.12));
         }
 
-        /* Object action controls (visible when selected) */
         .wb-obj-del-btn {
             position: absolute;
             top: -12px;
@@ -1563,7 +1575,6 @@
             display: flex;
         }
 
-        /* Editable Text Box Object */
         .wb-text-element {
             min-width: 120px;
             min-height: 40px;
@@ -1577,7 +1588,6 @@
             cursor: text;
         }
 
-        /* Circular Eraser Preview Cursor */
         #wb-eraser-cursor {
             position: absolute;
             border-radius: 50%;
@@ -1589,7 +1599,6 @@
             z-index: 30;
         }
 
-        /* Sticker Drawer Panel */
         #sub-panel-sticker {
             display: none !important;
         }
@@ -1628,7 +1637,6 @@
             box-shadow: 0 4px 10px rgba(157, 101, 245, 0.2);
         }
 
-        /* Friendly Confirmation Modal */
         .wb-confirm-overlay {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -1654,11 +1662,6 @@
             text-align: center;
             box-shadow: var(--shadow-float);
             border: 2px solid var(--card-border);
-        }
-
-        .wb-confirm-icon {
-            font-size: 38px;
-            margin-bottom: 8px;
         }
 
         .wb-confirm-title {
@@ -1702,7 +1705,6 @@
             box-shadow: 0 4px 12px rgba(255, 77, 109, 0.35);
         }
 
-        /* ===== RESPONSIVE LANDSCAPE & TABLETS ===== */
         @media (orientation: landscape) and (min-width: 600px) {
             .container {
                 max-width: 1040px;
@@ -1781,16 +1783,13 @@
     <!-- ===== PAPAN CORETAN DIGITAL WHITEBOARD WONDERLAND (MODAL) ===== -->
     <div id="whiteboard-modal">
         <div class="whiteboard-card">
-            <!-- Whiteboard Header & Controls -->
             <div class="whiteboard-header">
-                <!-- Top Row: Title, Pages, Quick Actions -->
                 <div class="whiteboard-top-bar">
                     <div class="wb-brand">
                         <span class="wb-brand-badge">Digital Whiteboard</span>
                         <span>Papan Coretan Ayya</span>
                     </div>
 
-                    <!-- Page Tabs -->
                     <div class="wb-pages-row">
                         <span class="wb-label-small">Halaman:</span>
                         <button class="wb-btn-chip active wb-page-btn" data-page="0">Hal 1</button>
@@ -1798,7 +1797,6 @@
                         <button class="wb-btn-chip wb-page-btn" data-page="2">Hal 3</button>
                     </div>
 
-                    <!-- Actions: Undo, Redo, Zoom, Clear, Close -->
                     <div class="wb-top-actions">
                         <button class="wb-action-btn" id="wb-undo-btn" title="Undo (Batalkan)">
                             <span>↶</span> Undo
@@ -1811,19 +1809,18 @@
                             <button class="wb-btn-icon-tiny" id="wb-zoom-out-btn" title="Perkecil">−</button>
                             <span id="wb-zoom-badge">100%</span>
                             <button class="wb-btn-icon-tiny" id="wb-zoom-in-btn" title="Perbesar">+</button>
-                            <button class="wb-btn-icon-tiny" id="wb-zoom-reset-btn" title="Reset Zoom"></button>
+                            <button class="wb-btn-icon-tiny" id="wb-zoom-reset-btn" title="Reset Zoom">⟲</button>
                         </div>
 
                         <button class="wb-action-btn btn-clear" id="wb-clear-btn" title="Bersihkan Semua Coretan">
-                            <span>️</span> Bersihkan
+                            <span>🗑️</span> Bersihkan
                         </button>
                         <button class="wb-action-btn btn-close" id="wb-close-btn" title="Simpan &amp; Tutup">
-                            <span></span> Tutup
+                            <span>✓</span> Tutup
                         </button>
                     </div>
                 </div>
 
-                <!-- Middle Row: Main Tools -->
                 <div class="whiteboard-tools-bar">
                     <button class="wb-tool-item active" data-tool="pen">Pulpen</button>
                     <button class="wb-tool-item" data-tool="highlighter">Stabilo</button>
@@ -1832,9 +1829,7 @@
                     <button class="wb-tool-item" data-tool="eraser">Penghapus</button>
                 </div>
 
-                <!-- Bottom Row: Dynamic Contextual Sub-bar -->
                 <div class="whiteboard-sub-bar" id="wb-sub-bar">
-                    <!-- Sub-panel: Pen -->
                     <div class="wb-sub-panel active" id="sub-panel-pen">
                         <div class="sub-group">
                             <span class="sub-label">Ketebalan:</span>
@@ -1847,7 +1842,6 @@
                         <div class="sub-group">
                             <span class="sub-label">Warna:</span>
                             <div class="wb-palette-dots" id="pen-palette-dots">
-                                <!-- Basic & Pastel Dots -->
                                 <div class="color-dot active modal-color" style="background:#2d1a4a;" data-color="#2d1a4a" title="Hitam Malam"></div>
                                 <div class="color-dot modal-color" style="background:#ff4d4f;" data-color="#ff4d4f" title="Merah Ceria"></div>
                                 <div class="color-dot modal-color" style="background:#1890ff;" data-color="#1890ff" title="Biru Langit"></div>
@@ -1864,14 +1858,12 @@
                                 <div class="color-dot modal-color" style="background:#ffd591;" data-color="#ffd591" title="Pastel Peach"></div>
                                 <div class="color-dot modal-color" style="background:#ffffff; border:2px solid #ccc;" data-color="#ffffff" title="Putih"></div>
                             </div>
-                            <!-- Color Picker -->
                             <div class="color-picker-wrapper" title="Pilih Warna Bebas (Color Picker)">
                                 <input type="color" class="color-picker-input" id="pen-color-picker" value="#2d1a4a" />
                             </div>
                         </div>
                     </div>
 
-                    <!-- Sub-panel: Stabilo (Highlighter) -->
                     <div class="wb-sub-panel" id="sub-panel-highlighter">
                         <div class="sub-group">
                             <span class="sub-label">Lebar Stabilo:</span>
@@ -1894,17 +1886,16 @@
                         </div>
                     </div>
 
-                    <!-- Sub-panel: Shapes -->
                     <div class="wb-sub-panel" id="sub-panel-shape">
                         <div class="sub-group">
                             <span class="sub-label">Bentuk:</span>
-                            <button class="wb-shape-btn active shape-type-btn" data-shape="line"> Garis</button>
-                            <button class="wb-shape-btn shape-type-btn" data-shape="arrow"> Panah</button>
+                            <button class="wb-shape-btn active shape-type-btn" data-shape="line">Garis</button>
+                            <button class="wb-shape-btn shape-type-btn" data-shape="arrow">Panah</button>
                             <button class="wb-shape-btn shape-type-btn" data-shape="rect">▭ Persegi Panjang</button>
-                            <button class="wb-shape-btn shape-type-btn" data-shape="square"> Persegi</button>
-                            <button class="wb-shape-btn shape-type-btn" data-shape="circle"> Lingkaran</button>
+                            <button class="wb-shape-btn shape-type-btn" data-shape="square">Persegi</button>
+                            <button class="wb-shape-btn shape-type-btn" data-shape="circle">Lingkaran</button>
                             <button class="wb-shape-btn shape-type-btn" data-shape="oval">⬭ Oval</button>
-                            <button class="wb-shape-btn shape-type-btn" data-shape="triangle"> Segitiga</button>
+                            <button class="wb-shape-btn shape-type-btn" data-shape="triangle">Segitiga</button>
                             <button class="wb-shape-btn shape-type-btn" data-shape="star">⭐ Bintang</button>
                         </div>
                         <div class="sub-group">
@@ -1923,21 +1914,17 @@
                         </div>
                     </div>
 
-                    <!-- Sub-panel: Stickers -->
                     <div class="wb-sub-panel" id="sub-panel-sticker" style="flex-direction: column; align-items: flex-start; gap: 6px;">
                         <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
-                            <span class="sub-label"> Klik stiker untuk menempelkan ke papan:</span>
+                            <span class="sub-label">Klik stiker untuk menempelkan ke papan:</span>
                             <span style="font-size:11px; color:var(--text-muted); font-weight:700;">(Bisa digeser, diperbesar &amp; dihapus)</span>
                         </div>
-                        <div class="wb-stickers-drawer" id="wb-stickers-list">
-                            <!-- Populated dynamically with Cute Pastel SVGs -->
-                        </div>
+                        <div class="wb-stickers-drawer" id="wb-stickers-list"></div>
                     </div>
 
-                    <!-- Sub-panel: Text -->
                     <div class="wb-sub-panel" id="sub-panel-text">
                         <button class="wb-action-btn" id="wb-add-text-btn" style="background:var(--primary-light); color:var(--purple-deep); border-color:var(--primary);">
-                            <span></span> Tambah Teks
+                            <span>+</span> Tambah Teks
                         </button>
                         <div class="sub-group">
                             <span class="sub-label">Ukuran Huruf:</span>
@@ -1959,7 +1946,6 @@
                         </div>
                     </div>
 
-                    <!-- Sub-panel: Eraser -->
                     <div class="wb-sub-panel" id="sub-panel-eraser">
                         <div class="sub-group">
                             <span class="sub-label">Ukuran Penghapus:</span>
@@ -1976,20 +1962,16 @@
                 </div>
             </div>
 
-            <!-- Whiteboard Canvas Body -->
             <div class="whiteboard-body" id="wb-body">
                 <div class="wb-viewport-stage" id="wb-stage">
                     <canvas id="wb-canvas"></canvas>
                     <div id="wb-objects-container"></div>
                 </div>
-                <!-- Floating Eraser Cursor Preview -->
                 <div id="wb-eraser-cursor"></div>
             </div>
 
-            <!-- Friendly Clear Confirmation Modal -->
             <div id="wb-confirm-modal" class="wb-confirm-overlay">
                 <div class="wb-confirm-box">
-                    
                     <h3 class="wb-confirm-title">Bersihkan Papan Coretan?</h3>
                     <p class="wb-confirm-desc">Ayya yakin ingin menghapus semua coretan dan stiker di halaman ini? Tenang, Ayya masih bisa membatalkannya dengan tombol <strong>Undo</strong>.</p>
                     <div class="wb-confirm-actions">
@@ -2075,7 +2057,6 @@
                     <span id="label-subject" class="quiz-sheet-badge" style="background: rgba(179,136,255,0.14); font-size: 11.5px;">Materi</span>
                 </div>
 
-                <!-- Tombol Buka Papan Coretan Ajaib -->
                 <button class="whiteboard-btn" id="open-whiteboard-btn">
                     <span>🎨</span>
                     <span>Buka Papan Coretan Ajaib Ayya ✨</span>
@@ -2106,7 +2087,16 @@
                     </div>
 
                     <div class="quiz-right-col">
+                        <!-- Banner Jeda Baca Minimal -->
+                        <div id="read-lock-banner" class="read-lock-banner">
+                            <span>⏳</span>
+                            <span id="read-lock-text">Baca soalnya dengan teliti dulu ya... (5d)</span>
+                        </div>
+
                         <div class="options-list" id="options-container"></div>
+
+                        <!-- Peringatan Jika Belum Semua Terjawab -->
+                        <div id="unanswered-warning" class="unanswered-warning-banner"></div>
 
                         <div class="nav-actions">
                             <button id="btn-prev" class="btn btn-outline" style="flex: 0.6;">⬅️ Sebelumnya</button>
@@ -2183,9 +2173,9 @@
     <!-- JAVASCRIPT LOGIC -->
     <!-- ============================================================ -->
     <script>
-        // MEMPERTAHANKAN LINK APPS SCRIPT AYYA - WAJIB & TIDAK BERUBAH
         const CONFIG = {
-            API_URL: 'https://script.google.com/macros/s/AKfycbySqTLmBytPjm5Ao2qDzMob4rmmIyK-37LDsgIKDo5evsmXzjBKDOufJRKB6xs5Y-H-fg/exec'
+            API_URL: 'https://script.google.com/macros/s/AKfycbySqTLmBytPjm5Ao2qDzMob4rmmIyK-37LDsgIKDo5evsmXzjBKDOufJRKB6xs5Y-H-fg/exec',
+            MIN_READ_SECONDS: 3 // Jeda minimal sebelum opsi bisa diklik (ubah ke 0 jika ingin dinonaktifkan)
         };
 
         const MOTIVATION_QUOTES = [
@@ -2205,13 +2195,14 @@
             currentIndex: 0,
             answers: {},
             timerInterval: null,
+            readLockInterval: null,
             startTime: null,
             secondsElapsed: 0,
             isOnline: true
         };
 
         // ============================================================
-        //  JSONP API HELPER (MEMPERTAHANKAN SISTEM ASLI)
+        //  JSONP API HELPER
         // ============================================================
         function callApiJsonp(params) {
             return new Promise((resolve, reject) => {
@@ -2378,88 +2369,14 @@
         }
 
         // ============================================================
-        //  2. DIGITAL WHITEBOARD PROFESIONAL LENGKAP & MODERN
+        //  2. DIGITAL WHITEBOARD PROFESIONAL
         // ============================================================
-
-        // KOLEKSI 12 STIKER CUTE PASTEL LOKAL (SVG MURNI TANPA EXTERNAL REQUEST)
         const CUTE_STICKERS = [
-            {
-                id: 'teddy',
-                name: 'Boneka Lucu',
-                category: 'hewan',
-                svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="28" cy="28" r="14" fill="#ffd1b3" stroke="#e09f7a" stroke-width="3"/><circle cx="28" cy="28" r="8" fill="#ffbfa0"/><circle cx="72" cy="28" r="14" fill="#ffd1b3" stroke="#e09f7a" stroke-width="3"/><circle cx="72" cy="28" r="8" fill="#ffbfa0"/><ellipse cx="50" cy="55" rx="36" ry="32" fill="#ffd1b3" stroke="#e09f7a" stroke-width="3"/><ellipse cx="50" cy="62" rx="16" ry="12" fill="#fff5eb"/><ellipse cx="50" cy="57" rx="5" ry="3.5" fill="#5c3c2e"/><path d="M46 63 Q50 67 54 63" fill="none" stroke="#5c3c2e" stroke-width="2.5" stroke-linecap="round"/><circle cx="37" cy="48" r="4.5" fill="#3d271d"/><circle cx="38.5" cy="46.5" r="1.5" fill="#ffffff"/><circle cx="63" cy="48" r="4.5" fill="#3d271d"/><circle cx="64.5" cy="46.5" r="1.5" fill="#ffffff"/><circle cx="30" cy="55" r="5" fill="#ff9ebb" opacity="0.6"/><circle cx="70" cy="55" r="5" fill="#ff9ebb" opacity="0.6"/><path d="M42 84 L58 84 L50 88 Z" fill="#ff70a6"/><circle cx="50" cy="84" r="4" fill="#ff5c8a"/></svg>`
-            },
-            {
-                id: 'kitty',
-                name: 'Kucing Manis',
-                category: 'hewan',
-                svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><polygon points="20,45 28,15 46,32" fill="#ffe5ec" stroke="#f08ab1" stroke-width="3"/><polygon points="26,40 31,22 42,32" fill="#ffb3c6"/><polygon points="80,45 72,15 54,32" fill="#ffe5ec" stroke="#f08ab1" stroke-width="3"/><polygon points="74,40 69,22 58,32" fill="#ffb3c6"/><ellipse cx="50" cy="55" rx="38" ry="32" fill="#fff0f5" stroke="#f08ab1" stroke-width="3"/><circle cx="36" cy="50" r="4" fill="#4a2840"/><circle cx="37.5" cy="48.5" r="1.5" fill="#fff"/><circle cx="64" cy="50" r="4" fill="#4a2840"/><circle cx="65.5" cy="48.5" r="1.5" fill="#fff"/><circle cx="28" cy="57" r="5" fill="#ff9ebb" opacity="0.65"/><circle cx="72" cy="57" r="5" fill="#ff9ebb" opacity="0.65"/><polygon points="50,56 46,53 54,53" fill="#ff758f"/><path d="M44 60 Q50 64 50 60 Q50 64 56 60" fill="none" stroke="#4a2840" stroke-width="2" stroke-linecap="round"/><path d="M16 52 L30 54 M14 58 L28 58 M68 54 L84 52 M70 58 L86 58" stroke="#f08ab1" stroke-width="2" stroke-linecap="round"/></svg>`
-            },
-            {
-                id: 'bear',
-                name: 'Beruang Madu',
-                category: 'hewan',
-                svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="26" cy="28" r="13" fill="#e8b87d" stroke="#c48a47" stroke-width="3"/><circle cx="26" cy="28" r="7" fill="#d49a5b"/><circle cx="74" cy="28" r="13" fill="#e8b87d" stroke="#c48a47" stroke-width="3"/><circle cx="74" cy="28" r="7" fill="#d49a5b"/><circle cx="50" cy="55" r="36" fill="#f4caa1" stroke="#c48a47" stroke-width="3"/><ellipse cx="50" cy="62" rx="16" ry="12" fill="#fff3e0"/><ellipse cx="50" cy="57" rx="5" ry="3.5" fill="#4a2f13"/><path d="M46 63 Q50 67 54 63" fill="none" stroke="#4a2f13" stroke-width="2.5" stroke-linecap="round"/><circle cx="36" cy="48" r="4" fill="#331f0c"/><circle cx="37" cy="47" r="1.5" fill="#fff"/><circle cx="64" cy="48" r="4" fill="#331f0c"/><circle cx="65" cy="47" r="1.5" fill="#fff"/><circle cx="28" cy="56" r="5" fill="#ffa07a" opacity="0.6"/><circle cx="72" cy="56" r="5" fill="#ffa07a" opacity="0.6"/></svg>`
-            },
-            {
-                id: 'bunny',
-                name: 'Kelinci Ceria',
-                category: 'hewan',
-                svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><ellipse cx="34" cy="26" rx="9" ry="24" fill="#ffffff" stroke="#e0b1cb" stroke-width="3"/><ellipse cx="34" cy="26" rx="5" ry="17" fill="#ffccd5"/><ellipse cx="66" cy="26" rx="9" ry="24" fill="#ffffff" stroke="#e0b1cb" stroke-width="3"/><ellipse cx="66" cy="26" rx="5" ry="17" fill="#ffccd5"/><ellipse cx="50" cy="64" rx="34" ry="28" fill="#ffffff" stroke="#e0b1cb" stroke-width="3"/><circle cx="37" cy="60" r="4" fill="#4a2840"/><circle cx="38" cy="59" r="1.5" fill="#fff"/><circle cx="63" cy="60" r="4" fill="#4a2840"/><circle cx="64" cy="59" r="1.5" fill="#fff"/><polygon points="50,67 47,64 53,64" fill="#ff758f"/><path d="M46 70 Q50 73 54 70" fill="none" stroke="#4a2840" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="67" r="5" fill="#ffb3c6" opacity="0.7"/><circle cx="73" cy="67" r="5" fill="#ffb3c6" opacity="0.7"/></svg>`
-            },
-            {
-                id: 'star',
-                name: 'Bintang Berkilau',
-                category: 'alam',
-                svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 12 L61 36 L87 39 L68 57 L73 83 L50 70 L27 83 L32 57 L13 39 L39 36 Z" fill="#ffe066" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/><circle cx="43" cy="48" r="3.5" fill="#451a03"/><circle cx="44" cy="47" r="1.2" fill="#fff"/><circle cx="57" cy="48" r="3.5" fill="#451a03"/><circle cx="58" cy="47" r="1.2" fill="#fff"/><path d="M46 56 Q50 60 54 56" fill="none" stroke="#451a03" stroke-width="2" stroke-linecap="round"/><circle cx="37" cy="54" r="3.5" fill="#f87171" opacity="0.6"/><circle cx="63" cy="54" r="3.5" fill="#f87171" opacity="0.6"/><circle cx="20" cy="22" r="3" fill="#fde047"/><circle cx="80" cy="25" r="2.5" fill="#fde047"/></svg>`
-            },
-            {
-                id: 'heart',
-                name: 'Hati Manis',
-                category: 'alam',
-                svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 84 C18 64 8 40 22 24 C34 10 46 20 50 28 C54 20 66 10 78 24 C92 40 82 64 50 84 Z" fill="#ff85a1" stroke="#e05780" stroke-width="3" stroke-linejoin="round"/><circle cx="41" cy="44" r="3.5" fill="#400e1f"/><circle cx="42" cy="43" r="1.2" fill="#fff"/><circle cx="59" cy="44" r="3.5" fill="#400e1f"/><circle cx="60" cy="43" r="1.2" fill="#fff"/><path d="M46 51 Q50 55 54 51" fill="none" stroke="#400e1f" stroke-width="2" stroke-linecap="round"/><circle cx="34" cy="49" r="4" fill="#ffffff" opacity="0.65"/><circle cx="66" cy="49" r="4" fill="#ffffff" opacity="0.65"/><circle cx="70" cy="28" r="4" fill="#ffffff" opacity="0.5"/></svg>`
-            },
-            {
-                id: 'cloud',
-                name: 'Awan Ceria',
-                category: 'alam',
-                svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M30 68 L72 68 A16 16 0 0 0 84 48 A18 18 0 0 0 66 26 A24 24 0 0 0 28 34 A16 16 0 0 0 30 68 Z" fill="#d0f4de" stroke="#70d6a8" stroke-width="3" stroke-linejoin="round"/><circle cx="44" cy="47" r="3.5" fill="#1b4332"/><circle cx="45" cy="46" r="1.2" fill="#fff"/><circle cx="60" cy="47" r="3.5" fill="#1b4332"/><circle cx="61" cy="46" r="1.2" fill="#fff"/><path d="M48 54 Q52 58 56 54" fill="none" stroke="#1b4332" stroke-width="2" stroke-linecap="round"/><circle cx="37" cy="53" r="3.5" fill="#ff9ebb" opacity="0.7"/><circle cx="67" cy="53" r="3.5" fill="#ff9ebb" opacity="0.7"/><circle cx="36" cy="80" r="3" fill="#a0c4ff"/><circle cx="52" cy="83" r="3.5" fill="#ffd166"/><circle cx="68" cy="80" r="3" fill="#ff99c8"/></svg>`
-            },
-            {
-                id: 'flower',
-                name: 'Bunga Tersenyum',
-                category: 'alam',
-                svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="22" r="14" fill="#ffccd5" stroke="#f48fb1" stroke-width="2.5"/><circle cx="74" cy="36" r="14" fill="#ffccd5" stroke="#f48fb1" stroke-width="2.5"/><circle cx="74" cy="64" r="14" fill="#ffccd5" stroke="#f48fb1" stroke-width="2.5"/><circle cx="50" cy="78" r="14" fill="#ffccd5" stroke="#f48fb1" stroke-width="2.5"/><circle cx="26" cy="64" r="14" fill="#ffccd5" stroke="#f48fb1" stroke-width="2.5"/><circle cx="26" cy="36" r="14" fill="#ffccd5" stroke="#f48fb1" stroke-width="2.5"/><circle cx="50" cy="50" r="18" fill="#ffea79" stroke="#e0a800" stroke-width="3"/><circle cx="44" cy="47" r="3" fill="#4d3800"/><circle cx="56" cy="47" r="3" fill="#4d3800"/><path d="M47 54 Q50 58 53 54" fill="none" stroke="#4d3800" stroke-width="2" stroke-linecap="round"/><circle cx="38" cy="53" r="2.5" fill="#ff85a2" opacity="0.7"/><circle cx="62" cy="53" r="2.5" fill="#ff85a2" opacity="0.7"/></svg>`
-            },
-            {
-                id: 'sun',
-                name: 'Matahari Pagi',
-                category: 'alam',
-                svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><g stroke="#f59e0b" stroke-width="4" stroke-linecap="round"><line x1="50" y1="12" x2="50" y2="20"/><line x1="50" y1="80" x2="50" y2="88"/><line x1="12" y1="50" x2="20" y2="50"/><line x1="80" y1="50" x2="88" y2="50"/><line x1="23" y1="23" x2="29" y2="29"/><line x1="71" y1="71" x2="77" y2="77"/><line x1="77" y1="23" x2="71" y2="29"/><line x1="29" y1="71" x2="23" y2="77"/></g><circle cx="50" cy="50" r="26" fill="#ffd166" stroke="#f59e0b" stroke-width="3"/><circle cx="42" cy="46" r="3.5" fill="#522e04"/><circle cx="43" cy="45" r="1.2" fill="#fff"/><circle cx="58" cy="46" r="3.5" fill="#522e04"/><circle cx="59" cy="45" r="1.2" fill="#fff"/><path d="M46 54 Q50 59 54 54" fill="none" stroke="#522e04" stroke-width="2" stroke-linecap="round"/><circle cx="35" cy="52" r="3.5" fill="#f87171" opacity="0.7"/><circle cx="65" cy="52" r="3.5" fill="#f87171" opacity="0.7"/></svg>`
-            },
-            {
-                id: 'rainbow',
-                name: 'Pelangi Ajaib',
-                category: 'alam',
-                svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M16 66 A36 36 0 0 1 84 66" fill="none" stroke="#ff9ebb" stroke-width="7" stroke-linecap="round"/><path d="M23 66 A29 29 0 0 1 77 66" fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/><path d="M30 66 A22 22 0 0 1 70 66" fill="none" stroke="#06d6a0" stroke-width="7" stroke-linecap="round"/><path d="M37 66 A15 15 0 0 1 63 66" fill="none" stroke="#118ab2" stroke-width="7" stroke-linecap="round"/><circle cx="18" cy="68" r="10" fill="#ffffff" stroke="#c0d6df" stroke-width="2"/><circle cx="28" cy="68" r="8" fill="#ffffff" stroke="#c0d6df" stroke-width="2"/><circle cx="82" cy="68" r="10" fill="#ffffff" stroke="#c0d6df" stroke-width="2"/><circle cx="72" cy="68" r="8" fill="#ffffff" stroke="#c0d6df" stroke-width="2"/></svg>`
-            },
-            {
-                id: 'emoji',
-                name: 'Bintang Ceria',
-                category: 'emoji',
-                svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="38" fill="#ffdb58" stroke="#e0a800" stroke-width="3"/><path d="M36 36 L38 41 L43 41 L39 44 L40 49 L36 46 L32 49 L33 44 L29 41 L34 41 Z" fill="#4a2c00"/><path d="M64 36 L66 41 L71 41 L67 44 L68 49 L64 46 L60 49 L61 44 L57 41 L62 41 Z" fill="#4a2c00"/><path d="M36 57 Q50 74 64 57 Z" fill="#c92a2a" stroke="#871a1a" stroke-width="2"/><path d="M43 65 Q50 72 57 65 Z" fill="#ff8787"/><circle cx="26" cy="54" r="5" fill="#ff6b6b" opacity="0.6"/><circle cx="74" cy="54" r="5" fill="#ff6b6b" opacity="0.6"/></svg>`
-            },
-            {
-                id: 'study',
-                name: 'Buku & Pensil Pintar',
-                category: 'edukasi',
-                svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M14 68 Q50 62 50 36 Q50 62 86 68 L86 44 Q50 38 50 18 Q50 38 14 44 Z" fill="#b8c0ff" stroke="#7371fc" stroke-width="3" stroke-linejoin="round"/><path d="M50 18 L50 70" stroke="#7371fc" stroke-width="3"/><rect x="58" y="24" width="8" height="34" rx="3" transform="rotate(25 62 41)" fill="#ffd166" stroke="#f59e0b" stroke-width="2"/><polygon points="68,52 64,62 74,56" fill="#f87171"/><polygon points="65,60 64,62 67,61" fill="#2d3748"/><circle cx="34" cy="42" r="3" fill="#2b2d42"/><circle cx="44" cy="42" r="3" fill="#2b2d42"/><path d="M37 47 Q39 50 41 47" fill="none" stroke="#2b2d42" stroke-width="1.8" stroke-linecap="round"/><circle cx="28" cy="46" r="2.5" fill="#ff70a6" opacity="0.6"/></svg>`
-            }
+            { id: 'teddy', name: 'Boneka Lucu', svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="28" cy="28" r="14" fill="#ffd1b3" stroke="#e09f7a" stroke-width="3"/><circle cx="72" cy="28" r="14" fill="#ffd1b3" stroke="#e09f7a" stroke-width="3"/><ellipse cx="50" cy="55" rx="36" ry="32" fill="#ffd1b3" stroke="#e09f7a" stroke-width="3"/><circle cx="37" cy="48" r="4.5" fill="#3d271d"/><circle cx="63" cy="48" r="4.5" fill="#3d271d"/></svg>` }
         ];
 
-        // STATE WHITEBOARD ENGINE
         const wbState = {
-            activeTool: 'pen', // 'pen', 'highlighter', 'shape', 'sticker', 'text', 'eraser'
+            activeTool: 'pen',
             penColor: '#2d1a4a',
             penSize: 4,
             highlighterColor: '#fff566',
@@ -2470,22 +2387,18 @@
             shapeStrokeSize: 4,
             textColor: '#2d1a4a',
             textSize: 24,
-
             currentPage: 0,
             pages: [
                 { canvasData: null, objects: [], undoStack: [], redoStack: [] },
                 { canvasData: null, objects: [], undoStack: [], redoStack: [] },
                 { canvasData: null, objects: [], undoStack: [], redoStack: [] }
             ],
-
             isDrawing: false,
             isZooming: false,
             startX: 0,
             startY: 0,
             strokePoints: [],
             preStrokeSnapshot: null,
-
-            // Transform Zoom & Pan
             scale: 1,
             offsetX: 0,
             offsetY: 0,
@@ -2495,7 +2408,6 @@
             panStartY: 0,
             startPanX: 0,
             startPanY: 0,
-
             selectedObjectId: null,
             draggedObject: null,
             resizingObject: null
@@ -2526,27 +2438,10 @@
             const zoomResetBtn = document.getElementById('wb-zoom-reset-btn');
             const zoomBadge = document.getElementById('wb-zoom-badge');
 
-            // --- 1. Populate Stickers Drawer ---
-            const stickersList = document.getElementById('wb-stickers-list');
-            stickersList.innerHTML = '';
-            CUTE_STICKERS.forEach(stk => {
-                const div = document.createElement('div');
-                div.className = 'wb-sticker-thumb';
-                div.title = stk.name;
-                div.innerHTML = stk.svg;
-                div.addEventListener('click', () => {
-                    addStickerToBoard(stk.id);
-                });
-                stickersList.appendChild(div);
-            });
-
-            // --- 2. Transform Zoom & Pan Sync ---
             function applyTransform() {
                 stage.style.transform = `translate(${wbState.offsetX}px, ${wbState.offsetY}px) scale(${wbState.scale})`;
                 stage.style.transformOrigin = '0 0';
-                if (zoomBadge) {
-                    zoomBadge.textContent = `${Math.round(wbState.scale * 100)}%`;
-                }
+                if (zoomBadge) zoomBadge.textContent = `${Math.round(wbState.scale * 100)}%`;
             }
 
             function setZoom(newScale, centerScreenX, centerScreenY) {
@@ -2561,20 +2456,15 @@
                 wbState.scale = clampedScale;
                 wbState.offsetX = centerScreenX - rect.left - canvasX * wbState.scale;
                 wbState.offsetY = centerScreenY - rect.top - canvasY * wbState.scale;
-
                 applyTransform();
             }
 
             if (zoomInBtn) zoomInBtn.addEventListener('click', () => setZoom(wbState.scale * 1.25));
             if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => setZoom(wbState.scale / 1.25));
             if (zoomResetBtn) zoomResetBtn.addEventListener('click', () => {
-                wbState.scale = 1;
-                wbState.offsetX = 0;
-                wbState.offsetY = 0;
-                applyTransform();
+                wbState.scale = 1; wbState.offsetX = 0; wbState.offsetY = 0; applyTransform();
             });
 
-            // --- 3. Canvas Resizing & Memory Management ---
             function resizeCanvas() {
                 saveCurrentPageState();
                 const curW = body.clientWidth * 2;
@@ -2598,24 +2488,18 @@
             function loadCurrentPageState() {
                 const page = wbState.pages[wbState.currentPage];
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                if (page.canvasData) {
-                    ctx.putImageData(page.canvasData, 0, 0);
-                }
+                if (page.canvasData) ctx.putImageData(page.canvasData, 0, 0);
                 renderObjectsLayer();
                 updateUndoRedoUI();
             }
 
-            // --- 4. Undo & Redo History System ---
             function pushUndoState() {
                 const page = wbState.pages[wbState.currentPage];
-                const snapshot = {
+                page.undoStack.push({
                     canvasData: ctx.getImageData(0, 0, canvas.width, canvas.height),
                     objects: JSON.parse(JSON.stringify(page.objects))
-                };
-                page.undoStack.push(snapshot);
-                if (page.undoStack.length > 20) {
-                    page.undoStack.shift();
-                }
+                });
+                if (page.undoStack.length > 20) page.undoStack.shift();
                 page.redoStack = [];
                 updateUndoRedoUI();
             }
@@ -2623,18 +2507,13 @@
             function undo() {
                 const page = wbState.pages[wbState.currentPage];
                 if (page.undoStack.length === 0) return;
-
-                const currentState = {
+                page.redoStack.push({
                     canvasData: ctx.getImageData(0, 0, canvas.width, canvas.height),
                     objects: JSON.parse(JSON.stringify(page.objects))
-                };
-                page.redoStack.push(currentState);
-
+                });
                 const prevState = page.undoStack.pop();
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                if (prevState.canvasData) {
-                    ctx.putImageData(prevState.canvasData, 0, 0);
-                }
+                if (prevState.canvasData) ctx.putImageData(prevState.canvasData, 0, 0);
                 page.objects = JSON.parse(JSON.stringify(prevState.objects));
                 renderObjectsLayer();
                 updateUndoRedoUI();
@@ -2643,18 +2522,13 @@
             function redo() {
                 const page = wbState.pages[wbState.currentPage];
                 if (page.redoStack.length === 0) return;
-
-                const currentState = {
+                page.undoStack.push({
                     canvasData: ctx.getImageData(0, 0, canvas.width, canvas.height),
                     objects: JSON.parse(JSON.stringify(page.objects))
-                };
-                page.undoStack.push(currentState);
-
+                });
                 const nextState = page.redoStack.pop();
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                if (nextState.canvasData) {
-                    ctx.putImageData(nextState.canvasData, 0, 0);
-                }
+                if (nextState.canvasData) ctx.putImageData(nextState.canvasData, 0, 0);
                 page.objects = JSON.parse(JSON.stringify(nextState.objects));
                 renderObjectsLayer();
                 updateUndoRedoUI();
@@ -2669,30 +2543,21 @@
             if (undoBtn) undoBtn.addEventListener('click', undo);
             if (redoBtn) redoBtn.addEventListener('click', redo);
 
-            // --- 5. Tool Switching & Sub-panels ---
             document.querySelectorAll('.wb-tool-item').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+                btn.addEventListener('click', () => {
                     const tool = btn.getAttribute('data-tool');
                     wbState.activeTool = tool;
-
                     document.querySelectorAll('.wb-tool-item').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
-
-                    // Show matching sub panel
                     document.querySelectorAll('.wb-sub-panel').forEach(p => p.classList.remove('active'));
                     const targetSub = document.getElementById(`sub-panel-${tool}`);
                     if (targetSub) targetSub.classList.add('active');
-
-                    // Deselect object if switching to drawing
-                    if (['pen', 'highlighter', 'shape', 'eraser'].includes(tool)) {
-                        deselectObjects();
-                    }
+                    if (['pen', 'highlighter', 'shape', 'eraser'].includes(tool)) deselectObjects();
                 });
             });
 
-            // Sub-panel: Pen Size & Color
             document.querySelectorAll('.pen-size').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+                btn.addEventListener('click', () => {
                     document.querySelectorAll('.pen-size').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     wbState.penSize = parseInt(btn.getAttribute('data-size'), 10);
@@ -2700,7 +2565,7 @@
             });
 
             document.querySelectorAll('.modal-color').forEach(dot => {
-                dot.addEventListener('click', (e) => {
+                dot.addEventListener('click', () => {
                     document.querySelectorAll('.modal-color').forEach(d => d.classList.remove('active'));
                     dot.classList.add('active');
                     wbState.penColor = dot.getAttribute('data-color');
@@ -2715,9 +2580,8 @@
                 });
             }
 
-            // Sub-panel: Highlighter Size & Color
             document.querySelectorAll('.highlighter-size').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+                btn.addEventListener('click', () => {
                     document.querySelectorAll('.highlighter-size').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     wbState.highlighterSize = parseInt(btn.getAttribute('data-size'), 10);
@@ -2725,16 +2589,15 @@
             });
 
             document.querySelectorAll('.highlighter-color').forEach(dot => {
-                dot.addEventListener('click', (e) => {
+                dot.addEventListener('click', () => {
                     document.querySelectorAll('.highlighter-color').forEach(d => d.classList.remove('active'));
                     dot.classList.add('active');
                     wbState.highlighterColor = dot.getAttribute('data-color');
                 });
             });
 
-            // Sub-panel: Shapes
             document.querySelectorAll('.shape-type-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+                btn.addEventListener('click', () => {
                     document.querySelectorAll('.shape-type-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     wbState.shapeType = btn.getAttribute('data-shape');
@@ -2757,20 +2620,18 @@
             }
 
             document.querySelectorAll('.shape-stroke-size').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+                btn.addEventListener('click', () => {
                     document.querySelectorAll('.shape-stroke-size').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     wbState.shapeStrokeSize = parseInt(btn.getAttribute('data-size'), 10);
                 });
             });
 
-            // Sub-panel: Text Controls
             document.querySelectorAll('.text-size-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+                btn.addEventListener('click', () => {
                     document.querySelectorAll('.text-size-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     wbState.textSize = parseInt(btn.getAttribute('data-size'), 10);
-                    // Update active text element if selected
                     if (wbState.selectedObjectId) {
                         const page = wbState.pages[wbState.currentPage];
                         const obj = page.objects.find(o => o.id === wbState.selectedObjectId);
@@ -2784,7 +2645,7 @@
             });
 
             document.querySelectorAll('.text-color').forEach(dot => {
-                dot.addEventListener('click', (e) => {
+                dot.addEventListener('click', () => {
                     document.querySelectorAll('.text-color').forEach(d => d.classList.remove('active'));
                     dot.classList.add('active');
                     wbState.textColor = dot.getAttribute('data-color');
@@ -2801,44 +2662,31 @@
             });
 
             const addTextBtn = document.getElementById('wb-add-text-btn');
-            if (addTextBtn) {
-                addTextBtn.addEventListener('click', () => {
-                    addTextToBoard();
-                });
-            }
+            if (addTextBtn) addTextBtn.addEventListener('click', addTextToBoard);
 
-            // Sub-panel: Eraser Size
             document.querySelectorAll('.eraser-size').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+                btn.addEventListener('click', () => {
                     document.querySelectorAll('.eraser-size').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     wbState.eraserSize = parseInt(btn.getAttribute('data-size'), 10);
                 });
             });
 
-            // --- 6. Pages Switching ---
             document.querySelectorAll('.wb-page-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+                btn.addEventListener('click', () => {
                     const newPage = parseInt(btn.getAttribute('data-page'), 10);
                     if (newPage === wbState.currentPage) return;
-
                     saveCurrentPageState();
                     document.querySelectorAll('.wb-page-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
-
                     wbState.currentPage = newPage;
                     deselectObjects();
                     loadCurrentPageState();
                 });
             });
 
-            // --- 7. Clear All with Friendly Confirmation Modal ---
-            function openClearModal() {
-                confirmModal.classList.add('show');
-            }
-            function closeClearModal() {
-                confirmModal.classList.remove('show');
-            }
+            function openClearModal() { confirmModal.classList.add('show'); }
+            function closeClearModal() { confirmModal.classList.remove('show'); }
 
             if (clearBtn) clearBtn.addEventListener('click', openClearModal);
             if (eraserClearBtn) eraserClearBtn.addEventListener('click', openClearModal);
@@ -2853,28 +2701,6 @@
                     renderObjectsLayer();
                     closeClearModal();
                 });
-            }
-
-            // --- 8. Object Layer: Stickers & Text ---
-            function addStickerToBoard(stickerId) {
-                pushUndoState();
-                const page = wbState.pages[wbState.currentPage];
-                const viewCenterX = (body.clientWidth / 2 - wbState.offsetX) / wbState.scale;
-                const viewCenterY = (body.clientHeight / 2 - wbState.offsetY) / wbState.scale;
-
-                const newObj = {
-                    id: 'stk_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-                    type: 'sticker',
-                    stickerId: stickerId,
-                    x: Math.max(20, viewCenterX - 55),
-                    y: Math.max(20, viewCenterY - 55),
-                    width: 110,
-                    height: 110
-                };
-
-                page.objects.push(newObj);
-                wbState.selectedObjectId = newObj.id;
-                renderObjectsLayer();
             }
 
             function addTextToBoard() {
@@ -2918,14 +2744,7 @@
                     el.style.height = obj.height + 'px';
                     el.setAttribute('data-id', obj.id);
 
-                    if (obj.type === 'sticker') {
-                        const stkDef = CUTE_STICKERS.find(s => s.id === obj.stickerId) || CUTE_STICKERS[0];
-                        el.innerHTML = `
-                            <div class="wb-obj-content">${stkDef.svg}</div>
-                            <button class="wb-obj-del-btn" title="Hapus Stiker">✕</button>
-                            <div class="wb-obj-resize-handle" title="Tarik untuk Mengubah Ukuran">↘</div>
-                        `;
-                    } else if (obj.type === 'text') {
+                    if (obj.type === 'text') {
                         el.innerHTML = `
                             <div class="wb-text-element" contenteditable="true" style="color: ${obj.color}; font-size: ${obj.fontSize}px;">${obj.text}</div>
                             <button class="wb-obj-del-btn" title="Hapus Teks">✕</button>
@@ -2933,9 +2752,7 @@
                         `;
 
                         const textEl = el.querySelector('.wb-text-element');
-                        textEl.addEventListener('input', () => {
-                            obj.text = textEl.innerText;
-                        });
+                        textEl.addEventListener('input', () => { obj.text = textEl.innerText; });
                         textEl.addEventListener('focus', () => {
                             wbState.selectedObjectId = obj.id;
                             document.querySelectorAll('.wb-obj-item').forEach(i => i.classList.remove('selected'));
@@ -2943,7 +2760,6 @@
                         });
                     }
 
-                    // Delete button handler
                     const delBtn = el.querySelector('.wb-obj-del-btn');
                     if (delBtn) {
                         delBtn.addEventListener('click', (e) => {
@@ -2955,41 +2771,26 @@
                         });
                     }
 
-                    // Selection handler
                     el.addEventListener('pointerdown', (e) => {
-                        if (e.target.classList.contains('wb-obj-resize-handle') || e.target.classList.contains('wb-obj-del-btn')) {
-                            return;
-                        }
+                        if (e.target.classList.contains('wb-obj-resize-handle') || e.target.classList.contains('wb-obj-del-btn')) return;
                         wbState.selectedObjectId = obj.id;
                         document.querySelectorAll('.wb-obj-item').forEach(i => i.classList.remove('selected'));
                         el.classList.add('selected');
 
-                        // Start dragging
                         wbState.draggedObject = {
-                            obj: obj,
-                            el: el,
-                            startPointerX: e.clientX,
-                            startPointerY: e.clientY,
-                            origX: obj.x,
-                            origY: obj.y
+                            obj: obj, el: el, startPointerX: e.clientX, startPointerY: e.clientY, origX: obj.x, origY: obj.y
                         };
                         pushUndoState();
                         e.stopPropagation();
                     });
 
-                    // Resize handle handler
                     const resizeHandle = el.querySelector('.wb-obj-resize-handle');
                     if (resizeHandle) {
                         resizeHandle.addEventListener('pointerdown', (e) => {
                             e.stopPropagation();
                             pushUndoState();
                             wbState.resizingObject = {
-                                obj: obj,
-                                el: el,
-                                startPointerX: e.clientX,
-                                startPointerY: e.clientY,
-                                origW: obj.width,
-                                origH: obj.height
+                                obj: obj, el: el, startPointerX: e.clientX, startPointerY: e.clientY, origW: obj.width, origH: obj.height
                             };
                         });
                     }
@@ -2998,7 +2799,6 @@
                 });
             }
 
-            // Window pointer move & up for dragged / resized objects
             window.addEventListener('pointermove', (e) => {
                 if (wbState.draggedObject) {
                     const dx = (e.clientX - wbState.draggedObject.startPointerX) / wbState.scale;
@@ -3027,7 +2827,6 @@
                 wbState.resizingObject = null;
             });
 
-            // --- 9. Canvas Freehand Smooth Drawing & Geometric Shapes ---
             function getCanvasPos(clientX, clientY) {
                 const rect = canvas.getBoundingClientRect();
                 return {
@@ -3038,7 +2837,6 @@
 
             function drawSmoothStroke(targetCtx, points, color, size, isHighlighter, isEraser) {
                 if (points.length === 0) return;
-
                 targetCtx.save();
                 targetCtx.lineWidth = size;
                 targetCtx.lineCap = 'round';
@@ -3060,8 +2858,7 @@
                     targetCtx.beginPath();
                     targetCtx.arc(points[0].x, points[0].y, size / 2, 0, Math.PI * 2);
                     targetCtx.fillStyle = color;
-                    if (isEraser) targetCtx.fill();
-                    else targetCtx.fill();
+                    targetCtx.fill();
                     targetCtx.restore();
                     return;
                 }
@@ -3085,39 +2882,22 @@
                 targetCtx.fillStyle = color;
                 targetCtx.lineCap = 'round';
                 targetCtx.lineJoin = 'round';
-
-                if (isFilled) {
-                    // Soft translucent filled color
-                    targetCtx.globalAlpha = 0.45;
-                }
+                if (isFilled) targetCtx.globalAlpha = 0.45;
 
                 if (type === 'line') {
-                    targetCtx.beginPath();
-                    targetCtx.moveTo(x1, y1);
-                    targetCtx.lineTo(x2, y2);
-                    targetCtx.stroke();
+                    targetCtx.beginPath(); targetCtx.moveTo(x1, y1); targetCtx.lineTo(x2, y2); targetCtx.stroke();
                 } else if (type === 'arrow') {
-                    const dx = x2 - x1;
-                    const dy = y2 - y1;
-                    const angle = Math.atan2(dy, dx);
+                    const angle = Math.atan2(y2 - y1, x2 - x1);
                     const headLen = Math.max(14, strokeWidth * 3.5);
-
-                    targetCtx.beginPath();
-                    targetCtx.moveTo(x1, y1);
-                    targetCtx.lineTo(x2, y2);
-                    targetCtx.stroke();
-
+                    targetCtx.beginPath(); targetCtx.moveTo(x1, y1); targetCtx.lineTo(x2, y2); targetCtx.stroke();
                     targetCtx.beginPath();
                     targetCtx.moveTo(x2, y2);
                     targetCtx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
                     targetCtx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
-                    targetCtx.closePath();
-                    targetCtx.fill();
+                    targetCtx.closePath(); targetCtx.fill();
                 } else if (type === 'rect') {
-                    const w = x2 - x1;
-                    const h = y2 - y1;
-                    if (isFilled) targetCtx.fillRect(x1, y1, w, h);
-                    targetCtx.strokeRect(x1, y1, w, h);
+                    if (isFilled) targetCtx.fillRect(x1, y1, x2 - x1, y2 - y1);
+                    targetCtx.strokeRect(x1, y1, x2 - x1, y2 - y1);
                 } else if (type === 'square') {
                     const side = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));
                     const w = x2 >= x1 ? side : -side;
@@ -3126,66 +2906,39 @@
                     targetCtx.strokeRect(x1, y1, w, h);
                 } else if (type === 'circle') {
                     const radius = Math.hypot(x2 - x1, y2 - y1);
-                    targetCtx.beginPath();
-                    targetCtx.arc(x1, y1, radius, 0, Math.PI * 2);
-                    if (isFilled) targetCtx.fill();
-                    targetCtx.stroke();
+                    targetCtx.beginPath(); targetCtx.arc(x1, y1, radius, 0, Math.PI * 2);
+                    if (isFilled) targetCtx.fill(); targetCtx.stroke();
                 } else if (type === 'oval') {
-                    const rx = Math.abs(x2 - x1) / 2;
-                    const ry = Math.abs(y2 - y1) / 2;
-                    const cx = (x1 + x2) / 2;
-                    const cy = (y1 + y2) / 2;
                     targetCtx.beginPath();
-                    targetCtx.ellipse(cx, cy, Math.max(1, rx), Math.max(1, ry), 0, 0, Math.PI * 2);
-                    if (isFilled) targetCtx.fill();
-                    targetCtx.stroke();
+                    targetCtx.ellipse((x1 + x2) / 2, (y1 + y2) / 2, Math.max(1, Math.abs(x2 - x1) / 2), Math.max(1, Math.abs(y2 - y1) / 2), 0, 0, Math.PI * 2);
+                    if (isFilled) targetCtx.fill(); targetCtx.stroke();
                 } else if (type === 'triangle') {
-                    targetCtx.beginPath();
-                    targetCtx.moveTo((x1 + x2) / 2, y1);
-                    targetCtx.lineTo(x2, y2);
-                    targetCtx.lineTo(x1, y2);
-                    targetCtx.closePath();
-                    if (isFilled) targetCtx.fill();
-                    targetCtx.stroke();
+                    targetCtx.beginPath(); targetCtx.moveTo((x1 + x2) / 2, y1); targetCtx.lineTo(x2, y2); targetCtx.lineTo(x1, y2); targetCtx.closePath();
+                    if (isFilled) targetCtx.fill(); targetCtx.stroke();
                 } else if (type === 'star') {
                     const radius = Math.hypot(x2 - x1, y2 - y1);
                     const innerRadius = radius * 0.45;
-                    const spikes = 5;
                     let rot = Math.PI / 2 * 3;
-                    let x = x1;
-                    let y = y1;
-                    const step = Math.PI / spikes;
-
+                    const step = Math.PI / 5;
                     targetCtx.beginPath();
                     targetCtx.moveTo(x1, y1 - radius);
-                    for (let i = 0; i < spikes; i++) {
-                        x = x1 + Math.cos(rot) * radius;
-                        y = y1 + Math.sin(rot) * radius;
-                        targetCtx.lineTo(x, y);
+                    for (let i = 0; i < 5; i++) {
+                        targetCtx.lineTo(x1 + Math.cos(rot) * radius, y1 + Math.sin(rot) * radius);
                         rot += step;
-
-                        x = x1 + Math.cos(rot) * innerRadius;
-                        y = y1 + Math.sin(rot) * innerRadius;
-                        targetCtx.lineTo(x, y);
+                        targetCtx.lineTo(x1 + Math.cos(rot) * innerRadius, y1 + Math.sin(rot) * innerRadius);
                         rot += step;
                     }
-                    targetCtx.lineTo(x1, y1 - radius);
-                    targetCtx.closePath();
-                    if (isFilled) targetCtx.fill();
-                    targetCtx.stroke();
+                    targetCtx.lineTo(x1, y1 - radius); targetCtx.closePath();
+                    if (isFilled) targetCtx.fill(); targetCtx.stroke();
                 }
-
                 targetCtx.restore();
             }
 
-            // Pointer Drawing Events
             const activeTouchPointers = new Map();
 
             canvas.addEventListener('pointerdown', (e) => {
                 activeTouchPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
                 if (activeTouchPointers.size === 2) {
-                    // Two fingers = Pinch Zoom & Pan
                     wbState.isDrawing = false;
                     wbState.isZooming = true;
                     const pts = Array.from(activeTouchPointers.values());
@@ -3205,39 +2958,27 @@
                     wbState.startX = pos.x;
                     wbState.startY = pos.y;
                     wbState.strokePoints = [pos];
-
                     wbState.preStrokeSnapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
 
-                    if (wbState.activeTool === 'pen') {
-                        drawSmoothStroke(ctx, wbState.strokePoints, wbState.penColor, wbState.penSize, false, false);
-                    } else if (wbState.activeTool === 'highlighter') {
-                        drawSmoothStroke(ctx, wbState.strokePoints, wbState.highlighterColor, wbState.highlighterSize, true, false);
-                    } else if (wbState.activeTool === 'eraser') {
-                        drawSmoothStroke(ctx, wbState.strokePoints, '#ffffff', wbState.eraserSize, false, true);
-                    }
+                    if (wbState.activeTool === 'pen') drawSmoothStroke(ctx, wbState.strokePoints, wbState.penColor, wbState.penSize, false, false);
+                    else if (wbState.activeTool === 'highlighter') drawSmoothStroke(ctx, wbState.strokePoints, wbState.highlighterColor, wbState.highlighterSize, true, false);
+                    else if (wbState.activeTool === 'eraser') drawSmoothStroke(ctx, wbState.strokePoints, '#ffffff', wbState.eraserSize, false, true);
                 }
             }, { passive: false });
 
             canvas.addEventListener('pointermove', (e) => {
-                if (activeTouchPointers.has(e.pointerId)) {
-                    activeTouchPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-                }
+                if (activeTouchPointers.has(e.pointerId)) activeTouchPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
-                // Two Finger Zoom / Pan
                 if (wbState.isZooming && activeTouchPointers.size === 2) {
                     e.preventDefault();
                     const pts = Array.from(activeTouchPointers.values());
                     const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-                    const scaleFactor = dist / wbState.startDist;
-                    const newScale = Math.min(Math.max(0.5, wbState.startScale * scaleFactor), 4.0);
-
+                    const newScale = Math.min(Math.max(0.5, wbState.startScale * (dist / wbState.startDist)), 4.0);
                     const curPanX = (pts[0].x + pts[1].x) / 2;
                     const curPanY = (pts[0].y + pts[1].y) / 2;
                     const rect = body.getBoundingClientRect();
-
                     const canvasX = (wbState.panStartX - rect.left - wbState.startPanX) / wbState.startScale;
                     const canvasY = (wbState.panStartY - rect.top - wbState.startPanY) / wbState.startScale;
-
                     wbState.scale = newScale;
                     wbState.offsetX = curPanX - rect.left - canvasX * newScale;
                     wbState.offsetY = curPanY - rect.top - canvasY * newScale;
@@ -3245,7 +2986,6 @@
                     return;
                 }
 
-                // Eraser visual cursor
                 if (wbState.activeTool === 'eraser') {
                     const rect = body.getBoundingClientRect();
                     eraserCursor.style.display = 'block';
@@ -3259,40 +2999,25 @@
 
                 if (!wbState.isDrawing) return;
                 e.preventDefault();
-
                 const pos = getCanvasPos(e.clientX, e.clientY);
 
                 if (wbState.activeTool === 'shape') {
-                    if (wbState.preStrokeSnapshot) {
-                        ctx.putImageData(wbState.preStrokeSnapshot, 0, 0);
-                    }
+                    if (wbState.preStrokeSnapshot) ctx.putImageData(wbState.preStrokeSnapshot, 0, 0);
                     drawShape(ctx, wbState.shapeType, wbState.startX, wbState.startY, pos.x, pos.y, wbState.penColor, wbState.shapeStrokeSize, wbState.shapeFilled);
                 } else {
                     wbState.strokePoints.push(pos);
-                    if (wbState.preStrokeSnapshot) {
-                        ctx.putImageData(wbState.preStrokeSnapshot, 0, 0);
-                    }
-
-                    if (wbState.activeTool === 'pen') {
-                        drawSmoothStroke(ctx, wbState.strokePoints, wbState.penColor, wbState.penSize, false, false);
-                    } else if (wbState.activeTool === 'highlighter') {
-                        drawSmoothStroke(ctx, wbState.strokePoints, wbState.highlighterColor, wbState.highlighterSize, true, false);
-                    } else if (wbState.activeTool === 'eraser') {
-                        drawSmoothStroke(ctx, wbState.strokePoints, '#ffffff', wbState.eraserSize, false, true);
-                    }
+                    if (wbState.preStrokeSnapshot) ctx.putImageData(wbState.preStrokeSnapshot, 0, 0);
+                    if (wbState.activeTool === 'pen') drawSmoothStroke(ctx, wbState.strokePoints, wbState.penColor, wbState.penSize, false, false);
+                    else if (wbState.activeTool === 'highlighter') drawSmoothStroke(ctx, wbState.strokePoints, wbState.highlighterColor, wbState.highlighterSize, true, false);
+                    else if (wbState.activeTool === 'eraser') drawSmoothStroke(ctx, wbState.strokePoints, '#ffffff', wbState.eraserSize, false, true);
                 }
             }, { passive: false });
 
             const finishDrawing = (e) => {
                 activeTouchPointers.delete(e.pointerId);
-
-                if (wbState.isZooming && activeTouchPointers.size < 2) {
-                    wbState.isZooming = false;
-                }
-
+                if (wbState.isZooming && activeTouchPointers.size < 2) wbState.isZooming = false;
                 if (wbState.isDrawing) {
                     wbState.isDrawing = false;
-                    // Commit to undo stack
                     if (wbState.preStrokeSnapshot) {
                         const page = wbState.pages[wbState.currentPage];
                         page.undoStack.push({
@@ -3311,17 +3036,13 @@
 
             canvas.addEventListener('pointerup', finishDrawing);
             canvas.addEventListener('pointercancel', finishDrawing);
-            canvas.addEventListener('pointerleave', () => {
-                eraserCursor.style.display = 'none';
-            });
+            canvas.addEventListener('pointerleave', () => { eraserCursor.style.display = 'none'; });
 
-            // Pan & Zoom with Mouse Wheel
             body.addEventListener('wheel', (e) => {
                 if (!modal.classList.contains('active')) return;
                 e.preventDefault();
                 if (e.ctrlKey) {
-                    const zoomFactor = e.deltaY < 0 ? 1.15 : 0.85;
-                    setZoom(wbState.scale * zoomFactor, e.clientX, e.clientY);
+                    setZoom(wbState.scale * (e.deltaY < 0 ? 1.15 : 0.85), e.clientX, e.clientY);
                 } else {
                     wbState.offsetX -= e.deltaX;
                     wbState.offsetY -= e.deltaY;
@@ -3329,14 +3050,10 @@
                 }
             }, { passive: false });
 
-            // --- 10. Open & Close Modal Handlers ---
             openBtn.addEventListener('click', () => {
                 modal.classList.add('active');
-                wbState.scale = 1;
-                wbState.offsetX = 0;
-                wbState.offsetY = 0;
-                applyTransform();
-                resizeCanvas();
+                wbState.scale = 1; wbState.offsetX = 0; wbState.offsetY = 0;
+                applyTransform(); resizeCanvas();
             });
 
             closeBtn.addEventListener('click', () => {
@@ -3345,9 +3062,7 @@
             });
 
             window.addEventListener('resize', () => {
-                if (modal.classList.contains('active')) {
-                    resizeCanvas();
-                }
+                if (modal.classList.contains('active')) resizeCanvas();
             });
         }
 
@@ -3434,7 +3149,6 @@
                         const div = document.createElement('div');
                         div.className = `package-item ${isSelected ? 'selected' : ''}`;
                         
-                        // Menampilkan skor tertinggi tanpa mengubah logika
                         const highScore = highestScores[pkg.sheetId] || highestScores[pkg.title];
                         const scoreDisplay = highScore !== undefined ? `<br><span style="font-size: 12.5px; color: #2e7d32; font-weight: 800;">🏆 Skor: ${highScore}</span>` : '';
 
@@ -3515,9 +3229,75 @@
         }
 
         // ============================================================
-        //  6. RENDER QUESTION
+        //  6. JEDA BACA MINIMAL (ANTI-TEBAK CEPAT)
         // ============================================================
-        function renderQuestion() {
+        function applyReadingLock(isAlreadyAnswered) {
+            clearInterval(state.readLockInterval);
+            const optionsContainer = document.getElementById('options-container');
+            const lockBanner = document.getElementById('read-lock-banner');
+            const lockText = document.getElementById('read-lock-text');
+
+            // Jika soal sudah pernah dijawab atau jeda diset 0, langsung buka kunci
+            if (isAlreadyAnswered || CONFIG.MIN_READ_SECONDS <= 0) {
+                optionsContainer.classList.remove('locked');
+                lockBanner.style.display = 'none';
+                return;
+            }
+
+            let remaining = CONFIG.MIN_READ_SECONDS;
+            optionsContainer.classList.add('locked');
+            lockBanner.style.display = 'flex';
+            lockText.textContent = `Baca soalnya dengan teliti dulu ya... (${remaining}d)`;
+
+            state.readLockInterval = setInterval(() => {
+                remaining--;
+                if (remaining > 0) {
+                    lockText.textContent = `Baca soalnya dengan teliti dulu ya... (${remaining}d)`;
+                } else {
+                    clearInterval(state.readLockInterval);
+                    optionsContainer.classList.remove('locked');
+                    lockBanner.style.display = 'none';
+                }
+            }, 1000);
+        }
+
+        // ============================================================
+        //  7. RENDER QUESTION & LOGIKA TOMBOL KIRIM KONDISIONAL
+        // ============================================================
+        function updateSubmitVisibility() {
+            const total = state.questions.length;
+            const answeredCount = Object.keys(state.answers).length;
+            const isAllAnswered = answeredCount === total;
+
+            const nextBtn = document.getElementById('btn-next');
+            const submitBtn = document.getElementById('btn-submit');
+            const warningBox = document.getElementById('unanswered-warning');
+
+            // Tombol Berikutnya disembunyikan hanya jika berada di nomor paling akhir
+            if (state.currentIndex === total - 1) {
+                nextBtn.style.display = 'none';
+            } else {
+                nextBtn.style.display = 'inline-flex';
+            }
+
+            // Tombol Kirim HANYA muncul jika SEMUA soal sudah dijawab
+            if (isAllAnswered) {
+                submitBtn.style.display = 'inline-flex';
+                warningBox.style.display = 'none';
+            } else {
+                submitBtn.style.display = 'none';
+                // Tampilkan pesan pengingat jika pengguna sudah berada di soal terakhir tetapi masih ada yang kosong
+                if (state.currentIndex === total - 1) {
+                    const sisa = total - answeredCount;
+                    warningBox.textContent = `⚠️ Masih ada ${sisa} soal belum dijawab. Lengkapi semua nomor dulu agar tombol Selesai muncul ya!`;
+                    warningBox.style.display = 'block';
+                } else {
+                    warningBox.style.display = 'none';
+                }
+            }
+        }
+
+        function renderQuestion(skipLock = false) {
             clearDirectDrawCanvas();
             const q = state.questions[state.currentIndex];
             const total = state.questions.length;
@@ -3604,23 +3384,18 @@
                 div.addEventListener('click', () => {
                     state.answers[state.currentIndex] = opt.key;
                     saveProgressToLocalStorage();
-                    renderQuestion();
+                    // Render ulang opsi tanpa mengulang jeda kunci baca
+                    renderQuestion(true);
                 });
                 optionsContainer.appendChild(div);
             });
 
-            document.getElementById('btn-prev').disabled = state.currentIndex === 0;
-            const nextBtn = document.getElementById('btn-next');
-            const submitBtn = document.getElementById('btn-submit');
-
-            if (state.currentIndex === total - 1) {
-                nextBtn.style.display = 'none';
-                submitBtn.style.display = 'inline-flex';
-            } else {
-                nextBtn.style.display = 'inline-flex';
-                submitBtn.style.display = 'none';
+            if (!skipLock) {
+                applyReadingLock(Boolean(selectedKey));
             }
 
+            document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+            updateSubmitVisibility();
             updatePaletteUI();
         }
 
@@ -3629,12 +3404,12 @@
             if (nextIdx >= 0 && nextIdx < state.questions.length) {
                 state.currentIndex = nextIdx;
                 saveProgressToLocalStorage();
-                renderQuestion();
+                renderQuestion(false);
             }
         }
 
         // ============================================================
-        //  7. PALETTE
+        //  8. PALETTE
         // ============================================================
         function renderPalette() {
             const container = document.getElementById('palette-container');
@@ -3647,7 +3422,7 @@
                 btn.addEventListener('click', () => {
                     state.currentIndex = idx;
                     saveProgressToLocalStorage();
-                    renderQuestion();
+                    renderQuestion(false);
                 });
                 container.appendChild(btn);
             });
@@ -3663,7 +3438,7 @@
         }
 
         // ============================================================
-        //  8. TIMER
+        //  9. TIMER
         // ============================================================
         function startTimer(isRestored = false) {
             clearInterval(state.timerInterval);
@@ -3690,19 +3465,20 @@
 
         function stopTimer() {
             clearInterval(state.timerInterval);
+            clearInterval(state.readLockInterval);
         }
 
         // ============================================================
-        //  9. SUBMISSION & RESULTS
+        //  10. SUBMISSION & RESULTS
         // ============================================================
         async function submitQuiz() {
             const total = state.questions.length;
-            let answeredCount = Object.keys(state.answers).length;
+            const answeredCount = Object.keys(state.answers).length;
 
+            // Validasi ganda: blokir pengiriman jika belum 100% terjawab
             if (answeredCount < total) {
-                if (!confirm(`Masih ada ${total - answeredCount} soal yang belum dijawab. Yakin ingin menyelesaikan kuis ini, Ayya?`)) {
-                    return;
-                }
+                alert(`Masih ada ${total - answeredCount} soal yang belum dijawab. Lengkapi semua soal terlebih dahulu ya, Ayya!`);
+                return;
             }
 
             stopTimer();
@@ -3734,13 +3510,17 @@
             const hrs = Math.floor(state.secondsElapsed / 3600);
             const mins = Math.floor((state.secondsElapsed % 3600) / 60);
             const secs = state.secondsElapsed % 60;
-            const durationFormatted = `${hrs > 0 ? hrs + 'j ' : ''}${mins}m ${secs}d`;
+            
+            // Deteksi otomatis jika rata-rata waktu per soal terlalu singkat (< 4 detik)
+            const avgSecondsPerQuestion = state.secondsElapsed / total;
+            const speedFlag = avgSecondsPerQuestion < 4 ? ' [Terlalu Cepat]' : '';
+            const durationFormatted = `${hrs > 0 ? hrs + 'j ' : ''}${mins}m ${secs}d${speedFlag}`;
 
             document.getElementById('res-score').textContent = score;
             document.getElementById('res-correct').textContent = correctCount;
             document.getElementById('res-incorrect').textContent = incorrectCount;
             document.getElementById('res-unanswered').textContent = unansweredCount;
-            document.getElementById('res-duration').textContent = durationFormatted;
+            document.getElementById('res-duration').textContent = `${hrs > 0 ? hrs + 'j ' : ''}${mins}m ${secs}d`;
 
             const wrongBox = document.getElementById('wrong-container');
             const wrongList = document.getElementById('wrong-numbers');
@@ -3771,7 +3551,6 @@
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<span>✨ Selesai Kuis ✨</span>';
 
-            // PENGIRIMAN DATA KE GOOGLE SHEETS AYYA (MEMPERTAHANKAN SISTEM ASLI)
             try {
                 const response = await callApiJsonp({
                     aksi: 'submitHasil',
@@ -3800,7 +3579,7 @@
         }
 
         // ============================================================
-        //  10. INIT EVENT LISTENERS
+        //  11. INIT EVENT LISTENERS
         // ============================================================
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('daily-quote').textContent = `"${MOTIVATION_QUOTES[Math.floor(Math.random() * MOTIVATION_QUOTES.length)]}"`;
