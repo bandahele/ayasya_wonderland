@@ -69,7 +69,6 @@
             position: relative;
         }
 
-        /* Delicate background ambient glow */
         body::before {
             content: '';
             position: fixed;
@@ -428,7 +427,7 @@
         }
 
         .btn:disabled {
-            opacity: 0.5;
+            opacity: 0.55;
             cursor: not-allowed;
             box-shadow: none;
             transform: none !important;
@@ -485,7 +484,7 @@
             font-weight: 800;
         }
 
-        /* ===== TOMBOL BUKA PAPAN CORETAN (MENCOLOK & MENARIK) ===== */
+        /* ===== TOMBOL BUKA PAPAN CORETAN ===== */
         .whiteboard-btn {
             display: inline-flex;
             align-items: center;
@@ -631,6 +630,27 @@
             border-left: 5px solid var(--primary);
         }
 
+        /* BANNER JEDA BACA 3 DETIK */
+        .read-lock-banner {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #fff8e6, #ffefc2);
+            border: 1.5px solid #ffd166;
+            color: #8c5a00;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(255, 209, 102, 0.25);
+        }
+
+        .read-lock-banner.show {
+            display: flex;
+        }
+
         .options-list {
             display: flex;
             flex-direction: column;
@@ -652,13 +672,20 @@
             box-shadow: 0 2px 8px rgba(160, 120, 220, 0.05);
         }
 
-        .option-item:hover {
+        .option-item:hover:not(.locked) {
             border-color: var(--primary);
             background: #ffffff;
             transform: translateX(3px);
         }
 
-        .option-item:active { transform: scale(0.98); }
+        .option-item:active:not(.locked) { transform: scale(0.98); }
+
+        .option-item.locked {
+            opacity: 0.58;
+            cursor: not-allowed;
+            background: rgba(245, 242, 250, 0.7);
+            border-color: rgba(210, 200, 230, 0.6);
+        }
 
         .option-item.selected {
             border-color: var(--primary);
@@ -691,6 +718,23 @@
         .option-text {
             flex: 1;
             color: var(--text-main);
+        }
+
+        .completion-hint {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #b45309;
+            background: #fffbeb;
+            border: 1.5px solid #fde68a;
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        .completion-hint.show {
+            display: block;
         }
 
         .nav-actions {
@@ -993,7 +1037,6 @@
 
         @keyframes spin { to { transform: rotate(360deg); } }
 
-
         /* ============================================================ */
         /* ===== DIGITAL WHITEBOARD PROFESIONAL (MODAL MODERN) ===== */
         /* ============================================================ */
@@ -1034,7 +1077,6 @@
             position: relative;
         }
 
-        /* ===== WHITEBOARD HEADER & TOOLBAR ===== */
         .whiteboard-header {
             background: linear-gradient(135deg, #f9f5ff 0%, #fff2f8 50%, #f0fdf8 100%);
             border-bottom: 2px solid rgba(210, 190, 240, 0.6);
@@ -1045,7 +1087,6 @@
             flex-shrink: 0;
         }
 
-        /* Top Bar: Brand, Pages, Actions */
         .whiteboard-top-bar {
             display: flex;
             justify-content: space-between;
@@ -1171,7 +1212,6 @@
             transform: translateY(-1px);
         }
 
-        /* Middle Bar: Primary Tool Switcher */
         .whiteboard-tools-bar {
             display: flex;
             align-items: center;
@@ -1220,7 +1260,6 @@
             justify-content: center;
         }
 
-        /* Bottom Bar: Contextual Sub-panel */
         .whiteboard-sub-bar {
             padding: 7px 14px;
             background: rgba(255, 255, 255, 0.88);
@@ -1263,7 +1302,6 @@
             white-space: nowrap;
         }
 
-        /* Color Dots */
         .wb-palette-dots {
             display: inline-flex;
             align-items: center;
@@ -1317,7 +1355,6 @@
             cursor: pointer;
         }
 
-        /* Size Selector Buttons */
         .wb-size-chip {
             padding: 4px 10px;
             border-radius: 12px;
@@ -1352,7 +1389,6 @@
             display: inline-block;
         }
 
-        /* Shape Buttons */
         .wb-shape-btn {
             padding: 4px 10px;
             border-radius: 12px;
@@ -1373,7 +1409,6 @@
             border-color: var(--purple-dark);
         }
 
-        /* Mode Pill (Outline vs Filled) */
         .wb-pill-toggle {
             display: inline-flex;
             background: #ffffff;
@@ -1399,7 +1434,6 @@
             color: #fff;
         }
 
-        /* Zoom Badge & Buttons */
         .wb-zoom-group {
             display: inline-flex;
             align-items: center;
@@ -1435,17 +1469,14 @@
             color: var(--purple-deep);
         }
 
-        /* ===== WHITEBOARD CANVAS BODY ===== */
         .whiteboard-body {
             flex: 1;
             position: relative;
-            /* Area di luar kertas dibuat abu-abu muda agar tepi kertas terlihat */
             background-color: #e9e7ef;
             overflow: hidden;
             touch-action: none;
         }
 
-        /* Lembar kerja: bidang putih, dot-grid, dan batas kertas tetap ikut zoom/pan */
         .wb-viewport-stage {
             position: absolute;
             top: 0;
@@ -1482,7 +1513,6 @@
             z-index: 10;
         }
 
-        /* ===== STICKER & TEXT OBJECTS ===== */
         .wb-obj-item {
             position: absolute;
             pointer-events: auto;
@@ -1518,7 +1548,6 @@
             filter: drop-shadow(0 3px 6px rgba(0,0,0,0.12));
         }
 
-        /* Object action controls (visible when selected) */
         .wb-obj-del-btn {
             position: absolute;
             top: -12px;
@@ -1566,7 +1595,6 @@
             display: flex;
         }
 
-        /* Editable Text Box Object */
         .wb-text-element {
             min-width: 120px;
             min-height: 40px;
@@ -1580,7 +1608,6 @@
             cursor: text;
         }
 
-        /* Circular Eraser Preview Cursor */
         #wb-eraser-cursor {
             position: absolute;
             border-radius: 50%;
@@ -1592,7 +1619,6 @@
             z-index: 30;
         }
 
-        /* Sticker Drawer Panel */
         .wb-stickers-drawer {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
@@ -1627,7 +1653,6 @@
             box-shadow: 0 4px 10px rgba(157, 101, 245, 0.2);
         }
 
-        /* Friendly Confirmation Modal */
         .wb-confirm-overlay {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -1780,16 +1805,13 @@
     <!-- ===== PAPAN CORETAN DIGITAL WHITEBOARD WONDERLAND (MODAL) ===== -->
     <div id="whiteboard-modal">
         <div class="whiteboard-card">
-            <!-- Whiteboard Header & Controls -->
             <div class="whiteboard-header">
-                <!-- Top Row: Title, Pages, Quick Actions -->
                 <div class="whiteboard-top-bar">
                     <div class="wb-brand">
                         <span class="wb-brand-badge">✨ Digital Whiteboard</span>
                         <span>🎨 Papan Ajaib Asya</span>
                     </div>
 
-                    <!-- Page Tabs -->
                     <div class="wb-pages-row">
                         <span class="wb-label-small">Halaman:</span>
                         <button class="wb-btn-chip active wb-page-btn" data-page="0">Hal 1</button>
@@ -1797,7 +1819,6 @@
                         <button class="wb-btn-chip wb-page-btn" data-page="2">Hal 3</button>
                     </div>
 
-                    <!-- Actions: Undo, Redo, Zoom, Clear, Close -->
                     <div class="wb-top-actions">
                         <button class="wb-action-btn" id="wb-undo-btn" title="Undo (Batalkan)">
                             <span>↶</span> Undo
@@ -1822,7 +1843,6 @@
                     </div>
                 </div>
 
-                <!-- Middle Row: Main Tools -->
                 <div class="whiteboard-tools-bar">
                     <button class="wb-tool-item active" data-tool="pen">
                         <span class="wb-tool-icon">✏️</span>
@@ -1850,9 +1870,7 @@
                     </button>
                 </div>
 
-                <!-- Bottom Row: Dynamic Contextual Sub-bar -->
                 <div class="whiteboard-sub-bar" id="wb-sub-bar">
-                    <!-- Sub-panel: Pen -->
                     <div class="wb-sub-panel active" id="sub-panel-pen">
                         <div class="sub-group">
                             <span class="sub-label">Ketebalan:</span>
@@ -1881,14 +1899,12 @@
                                 <div class="color-dot modal-color" style="background:#ffd591;" data-color="#ffd591" title="Pastel Peach"></div>
                                 <div class="color-dot modal-color" style="background:#ffffff; border:2px solid #ccc;" data-color="#ffffff" title="Putih"></div>
                             </div>
-                            <!-- Color Picker -->
                             <div class="color-picker-wrapper" title="Pilih Warna Bebas (Color Picker)">
                                 <input type="color" class="color-picker-input" id="pen-color-picker" value="#2d1a4a" />
                             </div>
                         </div>
                     </div>
 
-                    <!-- Sub-panel: Stabilo (Highlighter) -->
                     <div class="wb-sub-panel" id="sub-panel-highlighter">
                         <div class="sub-group">
                             <span class="sub-label">Lebar Stabilo:</span>
@@ -1911,7 +1927,6 @@
                         </div>
                     </div>
 
-                    <!-- Sub-panel: Shapes -->
                     <div class="wb-sub-panel" id="sub-panel-shape">
                         <div class="sub-group">
                             <span class="sub-label">Bentuk:</span>
@@ -1940,18 +1955,14 @@
                         </div>
                     </div>
 
-                    <!-- Sub-panel: Stickers -->
                     <div class="wb-sub-panel" id="sub-panel-sticker" style="flex-direction: column; align-items: flex-start; gap: 6px;">
                         <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
                             <span class="sub-label">🧸 Klik stiker untuk menempelkan ke papan:</span>
                             <span style="font-size:11px; color:var(--text-muted); font-weight:700;">(Bisa digeser, diperbesar &amp; dihapus)</span>
                         </div>
-                        <div class="wb-stickers-drawer" id="wb-stickers-list">
-                            <!-- Populated dynamically with Cute Pastel SVGs -->
-                        </div>
+                        <div class="wb-stickers-drawer" id="wb-stickers-list"></div>
                     </div>
 
-                    <!-- Sub-panel: Text -->
                     <div class="wb-sub-panel" id="sub-panel-text">
                         <button class="wb-action-btn" id="wb-add-text-btn" style="background:var(--primary-light); color:var(--purple-deep); border-color:var(--primary);">
                             <span>➕</span> Tambah Teks
@@ -1976,7 +1987,6 @@
                         </div>
                     </div>
 
-                    <!-- Sub-panel: Eraser -->
                     <div class="wb-sub-panel" id="sub-panel-eraser">
                         <div class="sub-group">
                             <span class="sub-label">Ukuran Penghapus:</span>
@@ -1993,17 +2003,14 @@
                 </div>
             </div>
 
-            <!-- Whiteboard Canvas Body -->
             <div class="whiteboard-body" id="wb-body">
                 <div class="wb-viewport-stage" id="wb-stage">
                     <canvas id="wb-canvas"></canvas>
                     <div id="wb-objects-container"></div>
                 </div>
-                <!-- Floating Eraser Cursor Preview -->
                 <div id="wb-eraser-cursor"></div>
             </div>
 
-            <!-- Friendly Clear Confirmation Modal -->
             <div id="wb-confirm-modal" class="wb-confirm-overlay">
                 <div class="wb-confirm-box">
                     <div class="wb-confirm-icon">🗑️</div>
@@ -2123,7 +2130,16 @@
                     </div>
 
                     <div class="quiz-right-col">
+                        <!-- Indikator Jeda Baca 3 Detik -->
+                        <div id="read-lock-banner" class="read-lock-banner">
+                            <span>⏳</span>
+                            <span id="read-lock-text">Baca soalnya dengan teliti dulu ya... (3 detik)</span>
+                        </div>
+
                         <div class="options-list" id="options-container"></div>
+
+                        <!-- Peringatan Wajib Jawab Semua Soal -->
+                        <div id="completion-hint" class="completion-hint"></div>
 
                         <div class="nav-actions">
                             <button id="btn-prev" class="btn btn-outline" style="flex: 0.6;">⬅️ Sebelumnya</button>
@@ -2200,9 +2216,9 @@
     <!-- JAVASCRIPT LOGIC -->
     <!-- ============================================================ -->
     <script>
-        // MEMPERTAHANKAN LINK APPS SCRIPT ASYA - WAJIB & TIDAK BERUBAH
         const CONFIG = {
-            API_URL: 'https://script.google.com/macros/s/AKfycbxQZKobexk_VIwliCbMjwE188lLd11naH0kpbguSVIUQBwBrd-3RYBWlpKaF99PbWywLg/exec'
+            API_URL: 'https://script.google.com/macros/s/AKfycbxQZKobexk_VIwliCbMjwE188lLd11naH0kpbguSVIUQBwBrd-3RYBWlpKaF99PbWywLg/exec',
+            READ_DELAY_SECONDS: 3
         };
 
         const MOTIVATION_QUOTES = [
@@ -2221,6 +2237,9 @@
             questions: [],
             currentIndex: 0,
             answers: {},
+            unlockedQuestions: {},
+            readDelayInterval: null,
+            isAnswerLocked: false,
             timerInterval: null,
             startTime: null,
             secondsElapsed: 0,
@@ -2228,7 +2247,7 @@
         };
 
         // ============================================================
-        //  JSONP API HELPER (MEMPERTAHANKAN SISTEM ASLI)
+        //  JSONP API HELPER
         // ============================================================
         function callApiJsonp(params) {
             return new Promise((resolve, reject) => {
@@ -2260,8 +2279,9 @@
         // ============================================================
         //  SECURITY PROTECTIONS
         // ============================================================
-        function showSecurityWarning() {
+        function showSecurityWarning(customMsg) {
             const toast = document.getElementById('security-toast');
+            toast.textContent = customMsg || 'Tindakan tersebut tidak diperbolehkan saat kuis.';
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 2500);
         }
@@ -2397,8 +2417,6 @@
         // ============================================================
         //  2. DIGITAL WHITEBOARD PROFESIONAL LENGKAP & MODERN
         // ============================================================
-
-        // KOLEKSI 12 STIKER CUTE PASTEL LOKAL (SVG MURNI TANPA EXTERNAL REQUEST)
         const CUTE_STICKERS = [
             {
                 id: 'teddy',
@@ -2474,7 +2492,6 @@
             }
         ];
 
-        // STATE WHITEBOARD ENGINE
         const wbState = {
             activeTool: 'pen',
             penColor: '#2d1a4a',
@@ -2502,7 +2519,6 @@
             strokePoints: [],
             preStrokeSnapshot: null,
 
-            // Transform Zoom & Pan
             scale: 1,
             offsetX: 0,
             offsetY: 0,
@@ -2543,7 +2559,6 @@
             const zoomResetBtn = document.getElementById('wb-zoom-reset-btn');
             const zoomBadge = document.getElementById('wb-zoom-badge');
 
-            // --- 1. Populate Stickers Drawer ---
             const stickersList = document.getElementById('wb-stickers-list');
             stickersList.innerHTML = '';
             CUTE_STICKERS.forEach(stk => {
@@ -2557,7 +2572,6 @@
                 stickersList.appendChild(div);
             });
 
-            // --- 2. Transform Zoom & Pan Sync ---
             function applyTransform() {
                 stage.style.transform = `translate(${wbState.offsetX}px, ${wbState.offsetY}px) scale(${wbState.scale})`;
                 stage.style.transformOrigin = '0 0';
@@ -2591,7 +2605,6 @@
                 applyTransform();
             });
 
-            // --- 3. Canvas Resizing & Memory Management ---
             function resizeCanvas() {
                 saveCurrentPageState();
                 const curW = body.clientWidth * 2;
@@ -2622,7 +2635,6 @@
                 updateUndoRedoUI();
             }
 
-            // --- 4. Undo & Redo History System ---
             function pushUndoState() {
                 const page = wbState.pages[wbState.currentPage];
                 const snapshot = {
@@ -2686,30 +2698,26 @@
             if (undoBtn) undoBtn.addEventListener('click', undo);
             if (redoBtn) redoBtn.addEventListener('click', redo);
 
-            // --- 5. Tool Switching & Sub-panels ---
             document.querySelectorAll('.wb-tool-item').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+                btn.addEventListener('click', () => {
                     const tool = btn.getAttribute('data-tool');
                     wbState.activeTool = tool;
 
                     document.querySelectorAll('.wb-tool-item').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
 
-                    // Show matching sub panel
                     document.querySelectorAll('.wb-sub-panel').forEach(p => p.classList.remove('active'));
                     const targetSub = document.getElementById(`sub-panel-${tool}`);
                     if (targetSub) targetSub.classList.add('active');
 
-                    // Deselect object if switching to drawing
                     if (['pen', 'highlighter', 'shape', 'eraser'].includes(tool)) {
                         deselectObjects();
                     }
                 });
             });
 
-            // Sub-panel: Pen Size & Color
             document.querySelectorAll('.pen-size').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+                btn.addEventListener('click', () => {
                     document.querySelectorAll('.pen-size').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     wbState.penSize = parseInt(btn.getAttribute('data-size'), 10);
@@ -2717,7 +2725,7 @@
             });
 
             document.querySelectorAll('.modal-color').forEach(dot => {
-                dot.addEventListener('click', (e) => {
+                dot.addEventListener('click', () => {
                     document.querySelectorAll('.modal-color').forEach(d => d.classList.remove('active'));
                     dot.classList.add('active');
                     wbState.penColor = dot.getAttribute('data-color');
@@ -2732,9 +2740,8 @@
                 });
             }
 
-            // Sub-panel: Highlighter Size & Color
             document.querySelectorAll('.highlighter-size').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+                btn.addEventListener('click', () => {
                     document.querySelectorAll('.highlighter-size').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     wbState.highlighterSize = parseInt(btn.getAttribute('data-size'), 10);
@@ -2742,16 +2749,15 @@
             });
 
             document.querySelectorAll('.highlighter-color').forEach(dot => {
-                dot.addEventListener('click', (e) => {
+                dot.addEventListener('click', () => {
                     document.querySelectorAll('.highlighter-color').forEach(d => d.classList.remove('active'));
                     dot.classList.add('active');
                     wbState.highlighterColor = dot.getAttribute('data-color');
                 });
             });
 
-            // Sub-panel: Shapes
             document.querySelectorAll('.shape-type-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+                btn.addEventListener('click', () => {
                     document.querySelectorAll('.shape-type-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     wbState.shapeType = btn.getAttribute('data-shape');
@@ -2774,20 +2780,18 @@
             }
 
             document.querySelectorAll('.shape-stroke-size').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+                btn.addEventListener('click', () => {
                     document.querySelectorAll('.shape-stroke-size').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     wbState.shapeStrokeSize = parseInt(btn.getAttribute('data-size'), 10);
                 });
             });
 
-            // Sub-panel: Text Controls
             document.querySelectorAll('.text-size-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+                btn.addEventListener('click', () => {
                     document.querySelectorAll('.text-size-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     wbState.textSize = parseInt(btn.getAttribute('data-size'), 10);
-                    // Update active text element if selected
                     if (wbState.selectedObjectId) {
                         const page = wbState.pages[wbState.currentPage];
                         const obj = page.objects.find(o => o.id === wbState.selectedObjectId);
@@ -2801,7 +2805,7 @@
             });
 
             document.querySelectorAll('.text-color').forEach(dot => {
-                dot.addEventListener('click', (e) => {
+                dot.addEventListener('click', () => {
                     document.querySelectorAll('.text-color').forEach(d => d.classList.remove('active'));
                     dot.classList.add('active');
                     wbState.textColor = dot.getAttribute('data-color');
@@ -2824,18 +2828,16 @@
                 });
             }
 
-            // Sub-panel: Eraser Size
             document.querySelectorAll('.eraser-size').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+                btn.addEventListener('click', () => {
                     document.querySelectorAll('.eraser-size').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     wbState.eraserSize = parseInt(btn.getAttribute('data-size'), 10);
                 });
             });
 
-            // --- 6. Pages Switching ---
             document.querySelectorAll('.wb-page-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+                btn.addEventListener('click', () => {
                     const newPage = parseInt(btn.getAttribute('data-page'), 10);
                     if (newPage === wbState.currentPage) return;
 
@@ -2849,7 +2851,6 @@
                 });
             });
 
-            // --- 7. Clear All with Friendly Confirmation Modal ---
             function openClearModal() {
                 confirmModal.classList.add('show');
             }
@@ -2872,7 +2873,6 @@
                 });
             }
 
-            // --- 8. Object Layer: Stickers & Text ---
             function addStickerToBoard(stickerId) {
                 pushUndoState();
                 const page = wbState.pages[wbState.currentPage];
@@ -2960,7 +2960,6 @@
                         });
                     }
 
-                    // Delete button handler
                     const delBtn = el.querySelector('.wb-obj-del-btn');
                     if (delBtn) {
                         delBtn.addEventListener('click', (e) => {
@@ -2972,7 +2971,6 @@
                         });
                     }
 
-                    // Selection handler
                     el.addEventListener('pointerdown', (e) => {
                         if (e.target.classList.contains('wb-obj-resize-handle') || e.target.classList.contains('wb-obj-del-btn')) {
                             return;
@@ -2981,7 +2979,6 @@
                         document.querySelectorAll('.wb-obj-item').forEach(i => i.classList.remove('selected'));
                         el.classList.add('selected');
 
-                        // Start dragging
                         wbState.draggedObject = {
                             obj: obj,
                             el: el,
@@ -2994,7 +2991,6 @@
                         e.stopPropagation();
                     });
 
-                    // Resize handle handler
                     const resizeHandle = el.querySelector('.wb-obj-resize-handle');
                     if (resizeHandle) {
                         resizeHandle.addEventListener('pointerdown', (e) => {
@@ -3015,7 +3011,6 @@
                 });
             }
 
-            // Window pointer move & up for dragged / resized objects
             window.addEventListener('pointermove', (e) => {
                 if (wbState.draggedObject) {
                     const dx = (e.clientX - wbState.draggedObject.startPointerX) / wbState.scale;
@@ -3044,7 +3039,6 @@
                 wbState.resizingObject = null;
             });
 
-            // --- 9. Canvas Freehand Smooth Drawing & Geometric Shapes ---
             function getCanvasPos(clientX, clientY) {
                 const rect = canvas.getBoundingClientRect();
                 return {
@@ -3077,8 +3071,7 @@
                     targetCtx.beginPath();
                     targetCtx.arc(points[0].x, points[0].y, size / 2, 0, Math.PI * 2);
                     targetCtx.fillStyle = color;
-                    if (isEraser) targetCtx.fill();
-                    else targetCtx.fill();
+                    targetCtx.fill();
                     targetCtx.restore();
                     return;
                 }
@@ -3194,7 +3187,6 @@
                 targetCtx.restore();
             }
 
-            // Pointer Drawing Events
             const activeTouchPointers = new Map();
 
             canvas.addEventListener('pointerdown', (e) => {
@@ -3327,7 +3319,6 @@
                 eraserCursor.style.display = 'none';
             });
 
-            // Pan & Zoom with Mouse Wheel
             body.addEventListener('wheel', (e) => {
                 if (!modal.classList.contains('active')) return;
                 e.preventDefault();
@@ -3341,7 +3332,6 @@
                 }
             }, { passive: false });
 
-            // --- 10. Open & Close Modal Handlers ---
             openBtn.addEventListener('click', () => {
                 modal.classList.add('active');
                 wbState.scale = 1;
@@ -3377,6 +3367,7 @@
             if (id === 'view-quiz') {
                 drawToggleBtn.style.display = 'inline-flex';
             } else {
+                clearReadDelay();
                 drawToggleBtn.style.display = 'none';
                 drawToolbar.classList.remove('show');
             }
@@ -3504,6 +3495,7 @@
                     state.questions = response.data;
                     state.currentIndex = 0;
                     state.answers = {};
+                    state.unlockedQuestions = {};
                     state.secondsElapsed = 0;
                     state.startTime = Date.now();
 
@@ -3526,7 +3518,82 @@
         }
 
         // ============================================================
-        //  6. RENDER QUESTION
+        //  6. KONTROL JEDA BACA 3 DETIK & STATUS KELENGKAPAN JAWABAN
+        // ============================================================
+        function clearReadDelay() {
+            if (state.readDelayInterval) {
+                clearInterval(state.readDelayInterval);
+                state.readDelayInterval = null;
+            }
+        }
+
+        function setOptionsLockedState(locked) {
+            state.isAnswerLocked = locked;
+            document.querySelectorAll('#options-container .option-item').forEach(el => {
+                el.classList.toggle('locked', locked);
+            });
+        }
+
+        function startQuestionReadDelay(qIndex) {
+            clearReadDelay();
+            const banner = document.getElementById('read-lock-banner');
+            const textEl = document.getElementById('read-lock-text');
+
+            if (state.unlockedQuestions[qIndex] || state.answers[qIndex]) {
+                state.unlockedQuestions[qIndex] = true;
+                setOptionsLockedState(false);
+                banner.classList.remove('show');
+                return;
+            }
+
+            let remaining = CONFIG.READ_DELAY_SECONDS;
+            setOptionsLockedState(true);
+            textEl.textContent = `Baca soalnya dengan teliti dulu ya... (${remaining} detik)`;
+            banner.classList.add('show');
+
+            state.readDelayInterval = setInterval(() => {
+                remaining--;
+                if (remaining > 0) {
+                    textEl.textContent = `Baca soalnya dengan teliti dulu ya... (${remaining} detik)`;
+                } else {
+                    clearReadDelay();
+                    state.unlockedQuestions[qIndex] = true;
+                    setOptionsLockedState(false);
+                    banner.classList.remove('show');
+                }
+            }, 1000);
+        }
+
+        function getUnansweredNumbers() {
+            const missing = [];
+            state.questions.forEach((_, idx) => {
+                if (!state.answers[idx]) {
+                    missing.push(idx + 1);
+                }
+            });
+            return missing;
+        }
+
+        function updateCompletionStatusUI() {
+            const total = state.questions.length;
+            const missing = getUnansweredNumbers();
+            const isComplete = missing.length === 0;
+            const submitBtn = document.getElementById('btn-submit');
+            const hintBox = document.getElementById('completion-hint');
+
+            submitBtn.disabled = !isComplete;
+
+            if (state.currentIndex === total - 1 && !isComplete) {
+                const previewList = missing.slice(0, 6).join(', ') + (missing.length > 6 ? '...' : '');
+                hintBox.textContent = `⚠️ Semua soal wajib dijawab sebelum dikirim. Masih kosong (${missing.length} soal): No. ${previewList}`;
+                hintBox.classList.add('show');
+            } else {
+                hintBox.classList.remove('show');
+            }
+        }
+
+        // ============================================================
+        //  7. RENDER QUESTION
         // ============================================================
         function renderQuestion() {
             clearDirectDrawCanvas();
@@ -3613,7 +3680,12 @@
                     <span class="option-text">${opt.text}</span>
                 `;
                 div.addEventListener('click', () => {
+                    if (state.isAnswerLocked) {
+                        showSecurityWarning('Tunggu 3 detik sampai selesai membaca soal ya, Asya.');
+                        return;
+                    }
                     state.answers[state.currentIndex] = opt.key;
+                    state.unlockedQuestions[state.currentIndex] = true;
                     saveProgressToLocalStorage();
                     renderQuestion();
                 });
@@ -3632,6 +3704,8 @@
                 submitBtn.style.display = 'none';
             }
 
+            startQuestionReadDelay(state.currentIndex);
+            updateCompletionStatusUI();
             updatePaletteUI();
         }
 
@@ -3645,7 +3719,7 @@
         }
 
         // ============================================================
-        //  7. PALETTE
+        //  8. PALETTE
         // ============================================================
         function renderPalette() {
             const container = document.getElementById('palette-container');
@@ -3674,7 +3748,7 @@
         }
 
         // ============================================================
-        //  8. TIMER
+        //  9. TIMER
         // ============================================================
         function startTimer(isRestored = false) {
             clearInterval(state.timerInterval);
@@ -3704,18 +3778,21 @@
         }
 
         // ============================================================
-        //  9. SUBMISSION & RESULTS
+        //  10. SUBMISSION & RESULTS
         // ============================================================
         async function submitQuiz() {
             const total = state.questions.length;
-            let answeredCount = Object.keys(state.answers).length;
+            const missingNumbers = getUnansweredNumbers();
 
-            if (answeredCount < total) {
-                if (!confirm(`Masih ada ${total - answeredCount} soal yang belum dijawab. Yakin ingin menyelesaikan kuis ini, Asya?`)) {
-                    return;
-                }
+            if (missingNumbers.length > 0) {
+                const firstMissingIdx = missingNumbers[0] - 1;
+                showSecurityWarning(`Semua soal wajib dikerjakan! Melompat ke Soal No. ${missingNumbers[0]}.`);
+                state.currentIndex = firstMissingIdx;
+                renderQuestion();
+                return;
             }
 
+            clearReadDelay();
             stopTimer();
             const submitBtn = document.getElementById('btn-submit');
             submitBtn.disabled = true;
@@ -3782,7 +3859,6 @@
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<span>✨ Selesai Kuis ✨</span>';
 
-            // PENGIRIMAN DATA KE GOOGLE SHEETS ASYA (MEMPERTAHANKAN SISTEM ASLI)
             try {
                 const response = await callApiJsonp({
                     aksi: 'submitHasil',
@@ -3811,7 +3887,7 @@
         }
 
         // ============================================================
-        //  10. INIT EVENT LISTENERS
+        //  11. INIT EVENT LISTENERS
         // ============================================================
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('daily-quote').textContent = `"${MOTIVATION_QUOTES[Math.floor(Math.random() * MOTIVATION_QUOTES.length)]}"`;
@@ -3829,6 +3905,7 @@
 
             const handleHomeClick = () => {
                 if (confirm('Yakin ingin kembali ke Beranda, Asya? Progress kuis akan tetap tersimpan otomatis.')) {
+                    clearReadDelay();
                     stopTimer();
                     loadSheets();
                     showSection('view-home');
